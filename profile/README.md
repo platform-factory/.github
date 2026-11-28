@@ -2,31 +2,37 @@
 
 A design for organising a company's developer platform across git repos by
 one rule: a change stays in the team's repo unless someone outside the team
-must approve it. For routes and cloud resources, the reference build backs
-that rule in the cluster: Kyverno and the tenant's Argo CD project refuse
-them when a team sends them itself, by git or by `kubectl`. The other review
-rules have no such backing
+must approve it. The repos in this org are a reference build of it on Google
+Cloud (GKE, Argo CD, Config Connector, Kyverno). For routes and cloud
+resources the build backs the rule in the cluster: Kubernetes RBAC, the
+tenant's Argo CD project and Kyverno refuse them when a team makes them
+itself, by git or by `kubectl`. The approvals themselves are enforced by
+GitHub alone, where they are enforced at all
 ([the limits](https://github.com/platform-factory/platform-factory-concept#what-this-does-not-show)).
-The repos in this org are that build, on Google Cloud (GKE, Argo CD, Config
-Connector, Kyverno). It tests the design as a pre-registered experiment:
-claims are written down before each milestone and graded in public after it,
-misses included. It starts to pay once several teams ship through one
-platform and some of their changes need an approver outside the team; a
-single team should keep one repo, as the rule itself says. It is meant to be
-read, argued with and copied in part, not installed.
+The build tests the design as a pre-registered experiment: claims are written
+down before each milestone and graded in public after it, misses included.
+It is for platform engineers and architects at the point where several teams
+ship through one platform and some of their changes need an approver outside
+the team; a single team should keep one repo, as the rule itself says. It is
+meant to be read, argued with and copied in part, not installed.
 
 Designed by **Ronak Patel**
 ([ORCID 0009-0002-3753-2193](https://orcid.org/0009-0002-3753-2193),
 thecloudgeek LLC). Built, tested and graded with AI coding agents under his
-direction; M4's human reviewer is his own second account.
+direction. The one human reviewer in its agent experiment (milestone M4, not
+yet run) is his own second account.
 
 ## Start here
 
 - The rule on one page: [ADR-0001](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/adr/0001-repo-boundary-is-approval-boundary.md).
-- Try it without a cloud account: [TRY-IT](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/TRY-IT.md).
-- What broke in M3, and why: the entry's
-  [Surprises](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/m3-approval-boundary.md#surprises).
-- Say where it is wrong: [Feedback](#feedback).
+- Run its pull-request checks on a laptop, with Docker and no cloud account:
+  [TRY-IT](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/TRY-IT.md).
+  The admission rules do not run offline.
+- What broke when the approval boundary was built (milestone M3), and why:
+  [Surprises](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/m3-approval-boundary.md#surprises)
+  in its build log.
+- Say where it is wrong:
+  [Discussions](https://github.com/platform-factory/platform-factory-concept/discussions).
 - Everything else, with a map of all 14 repos:
   [the concept README](https://github.com/platform-factory/platform-factory-concept#readme).
 
@@ -35,10 +41,11 @@ direction; M4's human reviewer is his own second account.
 One maintainer, with AI coding agents: Claude Code sessions, under his
 direction, wrote much of the code and the documents (the design docs, the
 ADRs and the claims register among them), ran the tests and graded the
-claims. On 2026-11-28, 259 of 274 non-merge commits on the default branches
-of the org's 14 repos carried a Claude co-author trailer. M4's "listed human"
-reviewer is the maintainer's second GitHub account (`vishdev-ai`), not a
-second person, and that account's name is on 52 commits in 11 repos, as
+claims. On 2026-11-28, before this change merged, 259 of 274 non-merge
+commits on the default branches of the org's 14 repos carried a Claude
+co-author trailer. M4's "listed human" reviewer is the maintainer's second
+GitHub account (`vishdev-ai`), not a second person, and that account's name
+is on 52 commits in 11 repos, as
 [the concept README](https://github.com/platform-factory/platform-factory-concept#how-this-was-built)
 sets out. So nothing here shows separated duties; from M3 on, grade ceilings
 fixed before each run cap what one person's tests can claim.
@@ -53,14 +60,14 @@ fixed before each run cap what one person's tests can claim.
 | [M3 Approval boundary](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/m3-approval-boundary.md) | closed 2026-11-03 | 2 HELD, 5 ADJUSTED, 1 PARTIAL, 1 NOT REACHED |
 | M4 Factory slice ([ADR-0024](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/adr/0024-the-ladder-on-one-ci-only-change-class.md)) | pre-registered 2026-11-11, tag `m4-preregistered` | 8 claims, ungraded: controls built and probed, agent run not started |
 
-Of 34 claims, 24 are graded: 13 HELD (five scoped in the register), 9
-ADJUSTED (held only after a design change), 1 PARTIAL, 1 NOT REACHED, none
-WRONG. The other ten are M4's eight, C-25 (its subject was removed by
-ADR-0017) and C-32 (its test did not run)
-([scoreboard](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/claims-register.md#scoreboard)).
-The sessions that built it gave these grades. They are self-awarded, not an
-outside check, so "none WRONG" is not a result to rely on. What an outsider
-can check of the ordering is in
+The sessions that built it gave these grades; they are self-awarded, not an
+outside check. Of 34 claims, 24 are graded: 13 HELD (five scoped in the
+register), 9 ADJUSTED (held only after a design change), 1 PARTIAL, 1 NOT
+REACHED, none WRONG, which is not a result to rely on. The other ten are
+M4's eight and two that were never run
+([scoreboard](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/claims-register.md#scoreboard),
+[glossary](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/GLOSSARY.md)).
+What an outsider can check of the ordering is in
 [the concept README](https://github.com/platform-factory/platform-factory-concept#what-pre-registered-means-here).
 
 ## Feedback
