@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question
+    url: https://github.com/platform-factory/platform-factory-concept/discussions/categories/q-a
+    about: Questions about the pattern, the build or the experiment go to the concept repo's Discussions.
+  - name: Design feedback or a claim challenge
+    url: https://github.com/platform-factory/platform-factory-concept/discussions
+    about: Tell us where the design or a grade is wrong. Challenges are answered with data; no ADR or grade is edited in a thread.
+  - name: Report a security vulnerability
+    url: https://github.com/platform-factory/.github/blob/main/SECURITY.md
+    about: Please report privately through GitHub private vulnerability reporting, never in a public issue. The policy links each repository's private form.

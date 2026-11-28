@@ -1,0 +1,31 @@
+name: Factual error or broken link
+description: A wrong number, date, name or statement, or a link that goes nowhere.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. A factual fix is made at the latest commit, with a dated note where the repository's practice calls for one. ADRs are not edited and grades change only through a build-log entry, so a disagreement with a grade is better raised in the concept repo's [Discussions](https://github.com/platform-factory/platform-factory-concept/discussions).
+
+        Until M4 closes, `svc-hello`, `factory-controls`, `platform-knowledge` and `m4-probe` take no outside issues: please report anything about them in Discussions instead. See [CONTRIBUTING.md](https://github.com/platform-factory/.github/blob/main/CONTRIBUTING.md).
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: A link to the file and line, or the page and section.
+      placeholder: https://github.com/platform-factory/<repo>/blob/main/<file>#L10
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: Quote the text as it stands, and say what it should say.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: How you know
+      description: The commit, register entry, build-log entry, command output or outside source that shows it.
+    validations:
+      required: false
