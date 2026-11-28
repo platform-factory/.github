@@ -2,22 +2,46 @@
 
 A design for organising a company's developer platform across git repos by
 one rule: a change stays in the team's repo unless someone outside the team
-must approve it, and every review rule is backed by an admission rule in the
-cluster. The repos in this org are a reference build on Google Cloud (GKE,
-Argo CD, Config Connector, Kyverno) that tests the design as a pre-registered
-experiment: claims are written down before each milestone and graded in
-public after it, misses included. What an outsider can check of that
-ordering, milestone by milestone, is in
-[the concept README](https://github.com/platform-factory/platform-factory-concept#what-pre-registered-means-here).
-It is meant to be read, argued with and copied in part; it is one person's
-build, on one cloud, with
-[the limits the concept README lists](https://github.com/platform-factory/platform-factory-concept#what-this-does-not-show).
+must approve it. For routes and cloud resources, the reference build backs
+that rule in the cluster: Kyverno and the tenant's Argo CD project refuse
+them when a team sends them itself, by git or by `kubectl`. The other review
+rules have no such backing
+([the limits](https://github.com/platform-factory/platform-factory-concept#what-this-does-not-show)).
+The repos in this org are that build, on Google Cloud (GKE, Argo CD, Config
+Connector, Kyverno). It tests the design as a pre-registered experiment:
+claims are written down before each milestone and graded in public after it,
+misses included. It starts to pay once several teams ship through one
+platform and some of their changes need an approver outside the team; a
+single team should keep one repo, as the rule itself says. It is meant to be
+read, argued with and copied in part, not installed.
 
 Designed by **Ronak Patel**
 ([ORCID 0009-0002-3753-2193](https://orcid.org/0009-0002-3753-2193),
 thecloudgeek LLC). Built, tested and graded with AI coding agents under his
-direction; M4's human reviewer is his own second account. Cite by DOI:
-[10.5281/zenodo.22848132](https://doi.org/10.5281/zenodo.22848132).
+direction; M4's human reviewer is his own second account.
+
+## Start here
+
+- The rule on one page: [ADR-0001](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/adr/0001-repo-boundary-is-approval-boundary.md).
+- Try it without a cloud account: [TRY-IT](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/TRY-IT.md).
+- What broke in M3, and why: the entry's
+  [Surprises](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/m3-approval-boundary.md#surprises).
+- Say where it is wrong: [Feedback](#feedback).
+- Everything else, with a map of all 14 repos:
+  [the concept README](https://github.com/platform-factory/platform-factory-concept#readme).
+
+## How this was built
+
+One maintainer, with AI coding agents: Claude Code sessions, under his
+direction, wrote much of the code and the documents (the design docs, the
+ADRs and the claims register among them), ran the tests and graded the
+claims. On 2026-11-28, 259 of 274 non-merge commits on the default branches
+of the org's 14 repos carried a Claude co-author trailer. M4's "listed human"
+reviewer is the maintainer's second GitHub account (`vishdev-ai`), not a
+second person, and that account's name is on 52 commits in 11 repos, as
+[the concept README](https://github.com/platform-factory/platform-factory-concept#how-this-was-built)
+sets out. So nothing here shows separated duties; from M3 on, grade ceilings
+fixed before each run cap what one person's tests can claim.
 
 ## Status, 2026-11-28
 
@@ -34,41 +58,27 @@ ADJUSTED (held only after a design change), 1 PARTIAL, 1 NOT REACHED, none
 WRONG. The other ten are M4's eight, C-25 (its subject was removed by
 ADR-0017) and C-32 (its test did not run)
 ([scoreboard](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/claims-register.md#scoreboard)).
-
-## How this was built
-
-One maintainer, with AI coding agents: Claude Code sessions, under his
-direction, wrote much of the code and the documents (the design docs, the
-ADRs and the claims register among them), ran the tests and graded the
-claims. On 2026-11-28, 258 of 273 non-merge commits on the default branches
-of the org's 14 repos carried a Claude co-author trailer. M4's "listed human"
-reviewer is the maintainer's second GitHub account, not a second person. So
-nothing here shows separated duties; from M3 on, grade ceilings fixed before
-each run cap what one person's tests can claim.
-
-## Start here
-
-1. [The concept README](https://github.com/platform-factory/platform-factory-concept#readme):
-   what this is, the pattern in five sentences, what it does not show, and a
-   map of all 14 repos.
-2. [A 37-minute reading path](https://github.com/platform-factory/platform-factory-concept#a-reading-path)
-   and the [glossary](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/GLOSSARY.md).
-3. [Try it without a cloud account](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/TRY-IT.md).
-4. [The latest graded entry, M3](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/m3-approval-boundary.md).
+The sessions that built it gave these grades. They are self-awarded, not an
+outside check, so "none WRONG" is not a result to rely on. What an outsider
+can check of the ordering is in
+[the concept README](https://github.com/platform-factory/platform-factory-concept#what-pre-registered-means-here).
 
 ## Feedback
 
 Questions, challenges and ideas:
 [Discussions](https://github.com/platform-factory/platform-factory-concept/discussions).
-Defects are issues on the repo concerned, except that until M4 closes
-`svc-hello`, `factory-controls`, `platform-knowledge` and `m4-probe` take
-nothing from outside: use Discussions for those. Security reports go
+Defects are issues on the repo concerned, except that until M4 closes,
+`svc-hello`, `factory-controls`, `platform-knowledge` and `m4-probe` close
+pull requests and issues from outside the project without review, and
+comments there are not answered, so that nothing from outside changes the
+run being measured: use Discussions for those. Security reports go
 privately, as
 [SECURITY.md](https://github.com/platform-factory/.github/blob/main/SECURITY.md)
 describes.
 
-## Provenance and license
+## Citing, provenance and license
 
+Cite by DOI: [10.5281/zenodo.22848132](https://doi.org/10.5281/zenodo.22848132).
 A from-scratch, generic pattern: no client or employer code, config, or data,
 and not written for any one industry. Apache-2.0 throughout. Copyright
 thecloudgeek LLC.
