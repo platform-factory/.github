@@ -28,9 +28,12 @@ yet run) is his own second account.
 - Run its pull-request checks on a laptop, with Docker and no cloud account:
   [TRY-IT](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/TRY-IT.md).
   The admission rules do not run offline.
-- What broke when the approval boundary was built (milestone M3), and why:
-  [Surprises](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/m3-approval-boundary.md#surprises)
-  in its build log.
+- Eleven things that broke in the build and what fixed them, each one
+  paragraph with a link to the file:
+  [LESSONS](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/LESSONS.md).
+- Questions a reader asks, such as whether it can be installed and why the
+  grades should be believed:
+  [FAQ](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/FAQ.md).
 - Say where it is wrong:
   [Discussions](https://github.com/platform-factory/platform-factory-concept/discussions).
 - Everything else, with a map of all 14 repos:
