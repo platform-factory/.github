@@ -59,8 +59,9 @@ tests that grade them. Pull requests, issues, labels and comments in the
 repositories that host the run are part of what it measures, so an outside
 one could change a result.
 
-Until M4 closes, these four repositories take **no outside pull requests,
-issues or comments**:
+Until M4 closes, on these four repositories a pull request or issue from
+outside the project is **closed without review**, and a comment from outside
+is left as it stands and not answered there:
 
 - `svc-hello`
 - `factory-controls`
