@@ -19,8 +19,7 @@ meant to be read, argued with and copied in part, not installed.
 Designed by **Ronak Patel**
 ([ORCID 0009-0002-3753-2193](https://orcid.org/0009-0002-3753-2193),
 thecloudgeek LLC). Built, tested and graded with AI coding agents under his
-direction. The one human reviewer in its agent experiment (milestone M4, not
-yet run) is his own second account.
+direction.
 
 ## Start here
 
@@ -46,14 +45,14 @@ direction, wrote much of the code and the documents (the design docs, the
 ADRs and the claims register among them), ran the tests and graded the
 claims. On 2026-11-28, before this change merged, 259 of 274 non-merge
 commits on the default branches of the org's 14 repos carried a Claude
-co-author trailer. M4's "listed human" reviewer is the maintainer's second
-GitHub account (`vishdev-ai`), not a second person, and that account's name
-is on 52 commits in 11 repos, as
+co-author trailer. The maintainer's second GitHub account (`vishdev-ai`)
+is not a second person, and that account's name is on 52 commits in 11
+repos, as
 [the concept README](https://github.com/platform-factory/platform-factory-concept#how-this-was-built)
 sets out. So nothing here shows separated duties; from M3 on, grade ceilings
 fixed before each run cap what one person's tests can claim.
 
-## Status, 2026-11-28
+## Status, 2026-11-29
 
 | Milestone | When | Grades |
 |---|---|---|
@@ -61,15 +60,21 @@ fixed before each run cap what one person's tests can claim.
 | [M2 Paved road](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/m2-paved-road.md) | closed 2026-09-17 | 2 HELD, 3 ADJUSTED, 1 not attempted |
 | [M2b Engine swap](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/m2b-engine-swap.md) | closed 2026-10-31 | 6 HELD, 1 ADJUSTED, 1 not run |
 | [M3 Approval boundary](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/m3-approval-boundary.md) | closed 2026-11-03 | 2 HELD, 5 ADJUSTED, 1 PARTIAL, 1 NOT REACHED |
-| M4 Factory slice ([ADR-0024](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/adr/0024-the-ladder-on-one-ci-only-change-class.md)) | pre-registered 2026-11-11, tag `m4-preregistered` | 8 claims, ungraded: controls built and probed, agent run not started |
+| [M4 Factory slice](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/m4-factory-slice.md) | closed 2026-11-29, dropped before it was switched on | 7 NOT REACHED, 1 PARTIAL |
 
 The sessions that built it gave these grades; they are self-awarded, not an
-outside check. Of 34 claims, 24 are graded: 13 HELD (five scoped in the
-register), 9 ADJUSTED (held only after a design change), 1 PARTIAL, 1 NOT
-REACHED, none WRONG, which is not a result to rely on. The other ten are
-M4's eight and two that were never run
+outside check. Of 34 claims, 32 are graded: 13 HELD (five scoped in the
+register), 9 ADJUSTED (held only after a design change), 2 PARTIAL, 8 NOT
+REACHED, none WRONG, which is not a result to rely on. The other two were
+never run
 ([scoreboard](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/claims-register.md#scoreboard),
 [glossary](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/GLOSSARY.md)).
+An agent layer, in which an AI agent was to earn merge rights for one
+change class, was designed and dropped on 2026-11-29 before it was
+switched on: its controls were built and probed, and no agent pull request
+was opened on `svc-hello`
+([entry](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/m4-factory-slice.md),
+[ADR-0025](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/adr/0025-the-agent-layer-is-not-pursued.md)).
 What an outsider can check of the ordering is in
 [the concept README](https://github.com/platform-factory/platform-factory-concept#what-pre-registered-means-here).
 
@@ -77,11 +82,10 @@ What an outsider can check of the ordering is in
 
 Questions, challenges and ideas:
 [Discussions](https://github.com/platform-factory/platform-factory-concept/discussions).
-Defects are issues on the repo concerned, except that until M4 closes,
-`svc-hello`, `factory-controls`, `platform-knowledge` and `m4-probe` close
-pull requests and issues from outside the project without review, and
-comments there are not answered, so that nothing from outside changes the
-run being measured: use Discussions for those. Security reports go
+Defects are issues on the repo concerned, except on `factory-controls`,
+`m4-probe` and `platform-knowledge`, records of the dropped agent work,
+where a pull request or issue is not acted on: use Discussions for those.
+Security reports go
 privately, as
 [SECURITY.md](https://github.com/platform-factory/.github/blob/main/SECURITY.md)
 describes.

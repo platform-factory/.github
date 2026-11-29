@@ -19,8 +19,6 @@ are wrong.
 
 One maintainer builds this with AI coding agents: Claude Code sessions did
 much of the writing, building and grading, under the maintainer's direction.
-In M4, the "listed human" who reviews the agent's pull requests is the
-maintainer's second GitHub account, not a second person.
 
 There is no team behind it, so replies are best effort. Please expect days,
 not hours.
@@ -36,8 +34,8 @@ not hours.
 2. **Factual errors and defects, as issues.** A wrong number, a broken link,
    a command that fails, a policy or workflow that does not do what its
    README says. Use the issue forms in the affected repository.
-3. **Pull requests for factual fixes**, on the repositories outside the M4
-   freeze (next section). For anything larger than a factual fix, please
+3. **Pull requests for factual fixes**, on every repository except the
+   three records named below. For anything larger than a factual fix, please
    open a Discussion first, so that no one spends an evening on a change
    the rules below would not let in.
 
@@ -50,27 +48,18 @@ Two pages help before you start:
 [docs/GLOSSARY.md](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/GLOSSARY.md)
 (the project's terms and the grade words).
 
-## The M4 freeze
+## Records of the dropped agent work
 
-M4, the "Factory slice", is a pre-registered run in which an AI agent opens
-one class of change on `svc-hello`, under controls held in
-`factory-controls`. Its claims (C-15 to C-22) are in the register, with the
-tests that grade them. Pull requests, issues, labels and comments in the
-repositories that host the run are part of what it measures, so an outside
-one could change a result.
+`factory-controls`, `m4-probe` and `platform-knowledge` are records of the
+dropped agent work, no longer developed
+([M4 entry](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/m4-factory-slice.md)).
+A pull request or issue opened there is not acted on. `svc-hello` takes pull
+requests and issues again, like the other repositories here.
 
-Until M4 closes, on these four repositories a pull request or issue from
-outside the project is **closed without review**, and a comment from outside
-is left as it stands and not answered there:
-
-- `svc-hello`
-- `factory-controls`
-- `platform-knowledge`
-- `m4-probe`
-
-If you spot something there, say so in the concept repo's Discussions. It
-is logged and answered when M4 closes. The one exception is a security
-problem: report it privately as SECURITY.md describes.
+If you spot something in the three records, say so in the concept repo's
+[Discussions](https://github.com/platform-factory/platform-factory-concept/discussions).
+The one exception is a security problem: report it privately as
+SECURITY.md describes.
 
 ## The project's rules for changes
 

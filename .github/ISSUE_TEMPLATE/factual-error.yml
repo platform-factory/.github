@@ -5,8 +5,6 @@ body:
     attributes:
       value: |
         Thank you. A factual fix is made at the latest commit, with a dated note where the repository's practice calls for one. ADRs are not edited and grades change only through a build-log entry, so a disagreement with a grade is better raised in the concept repo's [Discussions](https://github.com/platform-factory/platform-factory-concept/discussions).
-
-        Until M4 closes, `svc-hello`, `factory-controls`, `platform-knowledge` and `m4-probe` take no outside issues: please report anything about them in Discussions instead. See [CONTRIBUTING.md](https://github.com/platform-factory/.github/blob/main/CONTRIBUTING.md).
   - type: input
     id: where
     attributes:

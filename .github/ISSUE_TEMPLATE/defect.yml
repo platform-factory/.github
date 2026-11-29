@@ -5,8 +5,6 @@ body:
     attributes:
       value: |
         If the defect could let someone outside the project change what the platform runs, merge what it should not, or read a secret, stop here and report it privately: see [SECURITY.md](https://github.com/platform-factory/.github/blob/main/SECURITY.md).
-
-        Until M4 closes, `svc-hello`, `factory-controls`, `platform-knowledge` and `m4-probe` take no outside issues: please report anything about them in the concept repo's [Discussions](https://github.com/platform-factory/platform-factory-concept/discussions) instead.
   - type: input
     id: where
     attributes:
