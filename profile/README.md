@@ -43,7 +43,7 @@ direction.
 One maintainer, with AI coding agents: Claude Code sessions, under his
 direction, wrote much of the code and the documents (the design docs, the
 ADRs and the claims register among them), ran the tests and graded the
-claims. On 2026-11-28, before this change merged, 259 of 274 non-merge
+claims. On 2026-11-28 at 21:00 UTC, 259 of 274 non-merge
 commits on the default branches of the org's 14 repos carried a Claude
 co-author trailer. The maintainer's second GitHub account (`vishdev-ai`)
 is not a second person, and that account's name is on 52 commits in 11
