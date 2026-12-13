@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="416" viewBox="0 0 1000 416" role="img" aria-labelledby="title desc">
+  <title id="title">One management cluster and two independent workload clusters</title>
+  <desc id="desc">Terraform sets up the management cluster. Argo CD and Config Connector provision development and staging. Each has its own Argo CD and its own version of Hello World in Orders. The image labels illustrate a development rollout while staging keeps its original image.</desc>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1.1" fill="#28405b"/>
+    </pattern>
+    <g id="cluster" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M25 2 46 14v24L25 50 4 38V14Z" />
+      <path d="m25 15 10 18H15Z"/>
+      <g fill="currentColor" stroke="none">
+        <circle cx="25" cy="15" r="4.8"/><circle cx="35" cy="33" r="4.8"/><circle cx="15" cy="33" r="4.8"/>
+      </g>
+    </g>
+    <g id="box" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+      <path d="m13 1 12 7v13l-12 7-12-7V8Zm0 14L1 8m12 7 12-7M13 15v13"/>
+    </g>
+  </defs>
+  <rect width="1000" height="416" fill="#0a1524" rx="20"/>
+  <rect width="1000" height="416" fill="url(#dots)" rx="20"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="36" y="30" width="928" height="110" rx="13" fill="#132740" stroke="#486989" stroke-width="2"/>
+    <use xlink:href="#cluster" x="65" y="59" color="#99c7ff"/>
+    <text x="138" y="77" fill="#f5faff" font-weight="bold" font-size="31">Management cluster</text>
+    <text x="138" y="110" fill="#c3d6ea" font-size="23">Argo CD + Config Connector</text>
+    <path d="M610 54v62" stroke="#3e5776" stroke-width="2"/>
+    <text x="645" y="75" fill="#b7c9df" font-size="21">Initial setup</text>
+    <text x="645" y="109" fill="#f5faff" font-size="27" font-weight="bold">Terraform</text>
+    <g fill="none" stroke="#96b9df" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M500 141v13M386 172H270q-11 0-11 11v25m355-36h116q11 0 11 11v25"/>
+      <path d="m251 201 8 8 8-8m466 0 8 8 8-8"/>
+    </g>
+    <text x="500" y="179" fill="#c0d7ed" font-size="21" text-anchor="middle">Creates both clusters</text>
+    <g transform="translate(36 219)">
+      <rect width="446" height="166" rx="13" fill="#102c32" stroke="#387c7b" stroke-width="2"/>
+      <use xlink:href="#cluster" x="26" y="25" color="#64e3c4"/>
+      <text x="95" y="46" fill="#f0fffa" font-size="29" font-weight="bold">Development</text>
+      <text x="95" y="77" fill="#aae2d8" font-size="23">Local Argo CD</text>
+      <path d="M26 98h394" stroke="#33605e" stroke-width="2"/>
+      <use xlink:href="#box" x="30" y="117" color="#64e3c4"/>
+      <text x="71" y="140" fill="#e5f8f2" font-size="22">Hello World</text>
+      <text x="418" y="140" fill="#87ead2" font-size="22" text-anchor="end">Updated image</text>
+    </g>
+    <g transform="translate(518 219)">
+      <rect width="446" height="166" rx="13" fill="#242541" stroke="#6866a0" stroke-width="2"/>
+      <use xlink:href="#cluster" x="26" y="25" color="#c3b5ff"/>
+      <text x="95" y="46" fill="#faf8ff" font-size="29" font-weight="bold">Staging</text>
+      <text x="95" y="77" fill="#d5cef8" font-size="23">Local Argo CD</text>
+      <path d="M26 98h394" stroke="#46456b" stroke-width="2"/>
+      <use xlink:href="#box" x="30" y="117" color="#c3b5ff"/>
+      <text x="71" y="140" fill="#f2eeff" font-size="22">Hello World</text>
+      <text x="418" y="140" fill="#d5caff" font-size="22" text-anchor="end">Original image</text>
+    </g>
+  </g>
+</svg>
