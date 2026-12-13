@@ -8,11 +8,12 @@ The platform gives each domain a namespace and a cloud project in each environme
 
 ## Explore the platform
 
-- [Try a workload request on your laptop](https://github.com/platform-factory/platform-factory/blob/main/docs/TRY-IT.md) with Git and Python. No cloud account needed.
+- [Run the Python demo](https://github.com/platform-factory/platform-factory/blob/main/docs/TRY-IT.md#run-the-python-demo) on your laptop, then simulate registration. No cloud account needed.
+- [Try a container profile](https://github.com/platform-factory/platform-domains#bring-your-own-container) for an HTTP service, worker, Job or CronJob. Teams choose their application language.
 - [Follow an image from build to rollback](https://github.com/platform-factory/platform-factory/blob/main/docs/design/workload-delivery.md) across development and staging.
 - [See which controls the platform enforces](https://github.com/platform-factory/platform-factory/blob/main/docs/security.md) and what still needs human judgment.
 - [Explore the three-cluster architecture](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/trial-layout.md) and [plan a Google Cloud installation](https://github.com/platform-factory/platform-factory/blob/main/docs/installation.md).
 
-**Preview 0.1.0** covers a private Google Cloud pilot. Development deployed and rolled back while the management Argo CD application controller was paused. Staging kept its original image and pod. [See the results and limits](https://github.com/platform-factory/platform-factory/blob/main/docs/validation.md).
+**Preview 0.1.0** covers a private Google Cloud pilot using a separate .NET service. Development deployed and rolled back while the management Argo CD application controller was paused. Staging kept its original image and pod. [See the results and limits](https://github.com/platform-factory/platform-factory/blob/main/docs/validation.md).
 
 [Project home](https://github.com/platform-factory/platform-factory) · [Repository guide](https://github.com/platform-factory/platform-factory#the-repos) · [Discussions](https://github.com/platform-factory/platform-factory/discussions) · [Security](https://github.com/platform-factory/.github/blob/main/SECURITY.md)
