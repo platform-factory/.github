@@ -26,7 +26,7 @@ Files are named `<UTC time>-<step>-<before|after|history>-<change>.json`.
 57915025), and `go-test` made a required check in `main-protection`
 (20204893; 45124685 → 57915741). They are records of a milestone dropped
 before it was switched on
-([entry](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/m4-factory-slice.md)).
+([entry](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/m4-factory-slice.md)).
 `class-wall` stays disabled and is not deleted; read on 2026-11-29, neither
 history has a later version. This note changes no ruleset, so it adds no
 JSON.

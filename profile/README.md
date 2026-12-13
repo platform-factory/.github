@@ -1,15 +1,18 @@
 # Platform Factory
 
-Platform Factory is an opinionated engineering environment for teams that build and operate containerised applications on Kubernetes. It brings infrastructure, CI/CD, access, networking and monitoring into one design.
+An opinionated engineering environment for building, deploying and operating containerized software on Kubernetes.
 
-A team that owns Orders can run an API, a worker and a scheduled job in the same namespace. The design gives that domain its own Google Cloud project in each environment. The team keeps code, deployment settings and data requests with each workload. The platform team manages the cluster and shared network.
+Imagine the Orders team needs to ship a fix. A developer or coding agent proposes the change in the API’s repository. The team can release it to development without getting credentials to administer the cluster, create a network or grant database access.
 
-## Explore the development pilot
+The platform gives each domain a namespace and a cloud project in each environment. It limits where a workload can run, which identity it uses and which image it can deploy. A private API stays private until the team requests a separate route.
 
-[See the architecture](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/diagrams/management.md) or follow the [Hello World test](https://github.com/platform-factory/hello-world). Terraform bootstraps management. Management provisions a development cluster with its own Argo CD. A [build and scan workflow](https://github.com/platform-factory/platform-workflows) publishes the image, and a [separate release change](https://github.com/platform-factory/platform-config/tree/main/fleet/dev) selects its digest.
+## Explore the platform
 
-The pilot tests one private HTTP workload. Independent domain approval, production releases and recovery still need live validation. The earlier single-cluster build [traced a monitoring alert to its owner](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/m3-approval-boundary.md#c-12--the-spine-joins-an-alert-to-a-team-and-a-repo).
+- [Try a workload request on your laptop](https://github.com/platform-factory/platform-factory/blob/main/docs/TRY-IT.md) with Git and Python. No cloud account needed.
+- [Follow an image from build to rollback](https://github.com/platform-factory/platform-factory/blob/main/docs/design/workload-delivery.md) across development and staging.
+- [See which controls the platform enforces](https://github.com/platform-factory/platform-factory/blob/main/docs/security.md) and what still needs human judgment.
+- [Explore the three-cluster architecture](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/trial-layout.md) and [plan a Google Cloud installation](https://github.com/platform-factory/platform-factory/blob/main/docs/installation.md).
 
-[Try registration locally](https://github.com/platform-factory/platform-domains#run-the-local-trial) · [Review the evidence](https://github.com/platform-factory/platform-factory-concept/tree/main/docs/build-log) · [Join the discussion](https://github.com/platform-factory/platform-factory-concept/discussions)
+**Preview 0.1.0** covers a private Google Cloud pilot. Development deployed and rolled back while the management Argo CD application controller was paused. Staging kept its original image and pod. [See the results and limits](https://github.com/platform-factory/platform-factory/blob/main/docs/validation.md).
 
-Maintained by Ronak Patel. [Project history and methods](https://github.com/platform-factory/platform-factory-concept#how-this-was-built) · [Security](https://github.com/platform-factory/.github/blob/main/SECURITY.md) · [Licence](https://github.com/platform-factory/platform-factory-concept/blob/main/LICENSE)
+[Project home](https://github.com/platform-factory/platform-factory) · [Repository guide](https://github.com/platform-factory/platform-factory#the-repos) · [Discussions](https://github.com/platform-factory/platform-factory/discussions) · [Security](https://github.com/platform-factory/.github/blob/main/SECURITY.md)

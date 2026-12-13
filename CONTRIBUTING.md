@@ -3,63 +3,13 @@
 This file is the default for every repository in the organisation that has
 no CONTRIBUTING file of its own.
 
-## Why the rules look the way they do
+## Propose a change
 
-Platform Factory is a developer-platform pattern with a GCP reference
-implementation, built in public as a pre-registered experiment. Claims were
-written into an append-only
-[claims register](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/claims-register.md)
-before the build that tests them, and each milestone grades its claims in a
-build-log entry, misses included. The record is only worth something if it
-cannot be quietly rewritten afterwards. So most of what follows is about
-keeping that record honest, while still making it easy to tell us where we
-are wrong.
+[Try the registration flow](https://github.com/platform-factory/platform-factory/blob/main/docs/TRY-IT.md) or [review the security controls](https://github.com/platform-factory/platform-factory/blob/main/docs/security.md). Open a pull request in the repository that owns the change.
 
-## How this is built, and what it means for you
+For a larger change, [start a discussion](https://github.com/platform-factory/platform-factory/discussions). Include what you tried, the result you expected and a way to verify the change. For a problem in a published result, link the original evidence and your proposed test.
 
-One maintainer builds this with AI coding agents: Claude Code sessions did
-much of the writing, building and grading, under the maintainer's direction.
-
-There is no team behind it, so replies are best effort. Please expect days,
-not hours.
-
-## What helps most
-
-1. **Feedback and claim challenges.** Start a thread in the concept repo's
-   [Discussions](https://github.com/platform-factory/platform-factory-concept/discussions).
-   "This grade is too generous, and here is the test I would have
-   registered" is the most useful thing you can write. A challenge is
-   answered with data. It does not edit an ADR or a grade; if it changes
-   something, the change arrives through the project's own rules below.
-2. **Factual errors and defects, as issues.** A wrong number, a broken link,
-   a command that fails, a policy or workflow that does not do what its
-   README says. Use the issue forms in the affected repository.
-3. **Pull requests for factual fixes**, on every repository except the
-   three records named below. For anything larger than a factual fix, please
-   open a Discussion first, so that no one spends an evening on a change
-   the rules below would not let in.
-
-Security problems go through private reporting, never a public issue: see
-[SECURITY.md](https://github.com/platform-factory/.github/blob/main/SECURITY.md).
-
-Two pages help before you start:
-[docs/TRY-IT.md](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/TRY-IT.md)
-(what you can run without a cloud account) and
-[docs/GLOSSARY.md](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/GLOSSARY.md)
-(the project's terms and the grade words).
-
-## Records of the dropped agent work
-
-`factory-controls`, `m4-probe` and `platform-knowledge` are records of the
-dropped agent work, no longer developed
-([M4 entry](https://github.com/platform-factory/platform-factory-concept/blob/main/docs/build-log/m4-factory-slice.md)).
-A pull request or issue opened there is not acted on. `svc-hello` takes pull
-requests and issues again, like the other repositories here.
-
-If you spot something in the three records, say so in the concept repo's
-[Discussions](https://github.com/platform-factory/platform-factory-concept/discussions).
-The one exception is a security problem: report it privately as
-SECURITY.md describes.
+Report vulnerabilities through the [private reporting process](SECURITY.md). Ronak Patel maintains the project. Replies can take several days.
 
 ## The project's rules for changes
 
