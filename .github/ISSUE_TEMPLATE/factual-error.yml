@@ -4,7 +4,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you. A factual fix is made at the latest commit, with a dated note where the repository's practice calls for one. ADRs are not edited and grades change only through a build-log entry, so a disagreement with a grade is better raised in the concept repo's [Discussions](https://github.com/platform-factory/platform-factory-concept/discussions).
+        Thank you. A factual fix is made at the latest commit, with a dated note where the repository's practice calls for one. ADRs are not edited and grades change only through a build-log entry, so a disagreement with a grade is better raised in the project's [Discussions](https://github.com/platform-factory/platform-factory/discussions).
   - type: input
     id: where
     attributes:

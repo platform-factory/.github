@@ -1,26 +1,19 @@
 # Security policy
 
-This file is the default for every repository in the organisation that has
-no security policy of its own.
-
-## Why this matters here
-
-These repositories are a from-scratch, generic pattern for a developer
-platform: no client or employer code, config, or data. They are built in
-public as a pre-registered experiment. Much of what they hold, such as the
-CI workflows and the rulesets, is itself what the experiment tests. A
-weakness there is a result we want to hear about, and to hear about
-privately first.
+Report security concerns privately. This includes problems in the workflows, review rules and configuration used to build Platform Factory. The policy covers repositories that don’t have their own security policy.
 
 ## How to report
 
-Use GitHub's private vulnerability reporting on the affected repository:
-its Security tab, then **Report a vulnerability**. It is switched on for
-each repository below. The direct links:
+Open the affected repository’s Security tab and choose **Report a vulnerability**. The links below go directly to GitHub’s private form.
 
 | Repository | Report privately |
 |---|---|
-| `platform-factory-concept` | <https://github.com/platform-factory/platform-factory-concept/security/advisories/new> |
+| `platform-factory` | <https://github.com/platform-factory/platform-factory/security/advisories/new> |
+| `platform-management` | <https://github.com/platform-factory/platform-management/security/advisories/new> |
+| `platform-domains` | <https://github.com/platform-factory/platform-domains/security/advisories/new> |
+| `platform-workflows` | <https://github.com/platform-factory/platform-workflows/security/advisories/new> |
+| `template-dotnet-webapi` | <https://github.com/platform-factory/template-dotnet-webapi/security/advisories/new> |
+| `hello-world` | <https://github.com/platform-factory/hello-world/security/advisories/new> |
 | `platform-bootstrap` | <https://github.com/platform-factory/platform-bootstrap/security/advisories/new> |
 | `platform-config` | <https://github.com/platform-factory/platform-config/security/advisories/new> |
 | `platform-roles` | <https://github.com/platform-factory/platform-roles/security/advisories/new> |
@@ -28,13 +21,9 @@ each repository below. The direct links:
 | `edge-config` | <https://github.com/platform-factory/edge-config/security/advisories/new> |
 | `svc-hello` | <https://github.com/platform-factory/svc-hello/security/advisories/new> |
 | `svc-ledger` | <https://github.com/platform-factory/svc-ledger/security/advisories/new> |
-| `svc-onboard` | <https://github.com/platform-factory/svc-onboard/security/advisories/new> |
-| `template-service` | <https://github.com/platform-factory/template-service/security/advisories/new> |
 | `.github` | <https://github.com/platform-factory/.github/security/advisories/new> |
 
-`factory-controls`, `m4-probe` and `platform-knowledge` are records of the
-dropped agent work, no longer developed: report anything about them through
-the `platform-factory-concept` link above.
+For archived repositories, including `template-service` and `svc-onboard`, use the [private project form](https://github.com/platform-factory/platform-factory/security/advisories/new).
 
 If you are not sure which repository is affected, pick the closest one and
 say so in the report.
@@ -55,15 +44,13 @@ platform runs, merge what it should not, or read what it should keep:
 - the ruleset records in `.github` (`rulesets/`)
 - Terraform (`platform-bootstrap`, `platform-roles`) that would expose a
   cloud project or grant more than it says, if applied as documented
-- admission policies (Kyverno, in `platform-config`) that admit what they
-  are meant to refuse
+- workload admission policies, registration controls and the management installer
+- Kyverno rules in the earlier single-cluster build
 - a secret, key or personal detail committed to any repository
 
 ## Out of scope
 
-- The reference cluster and cloud project themselves: they serve no users,
-  and testing against them is not needed to show a problem in the code
-  that defines them.
+- The project’s running clusters and cloud projects. Report concerns about their configuration using the repository files.
 - Weaknesses in upstream projects (GitHub, Google Cloud, Argo CD, Config
   Connector, Kyverno and the rest). Please report those upstream.
 - Findings that need an account that already has write access here.
