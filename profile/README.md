@@ -1,28 +1,42 @@
 # Platform Factory
 
-An opinionated engineering environment for building, deploying and operating containerized software on Kubernetes.
+**Give developers the ability to ship software without giving them the keys to the infrastructure.**
 
-Imagine the Orders team needs to ship a fix. A developer or coding agent proposes the change in the API’s repository. The team can release it to development without getting credentials to administer the cluster, create a network or grant database access.
+Platform Factory is an opinionated engineering environment for building, deploying and operating containerized software on Kubernetes. Product teams own their applications. Platform teams define where those applications can run and what they can access.
 
-The platform gives each domain a namespace and a cloud project in each environment. It limits where a workload can run, which identity it uses and which image it can deploy. Publishing an API requires a separate route decision.
+[Run the Python demo](https://github.com/platform-factory/platform-factory/blob/main/docs/TRY-IT.md#run-the-python-demo) · [Explore the architecture](https://github.com/platform-factory/platform-factory/blob/main/docs/diagrams/management.md) · [See the security controls](https://github.com/platform-factory/platform-factory/blob/main/docs/security.md)
 
-## Explore the platform
+## Take away the steering wheel
 
-- [Run the Python demo](https://github.com/platform-factory/platform-factory/blob/main/docs/TRY-IT.md#run-the-python-demo) on your laptop, then simulate registration. No cloud account needed.
-- [Try a container profile](https://github.com/platform-factory/platform-domains#bring-your-own-container) for an HTTP service, worker, Job or CronJob. Teams choose their application language.
-- [Follow an image from build to rollback](https://github.com/platform-factory/platform-factory/blob/main/docs/design/workload-delivery.md) across development and staging.
-- [See which controls the platform enforces](https://github.com/platform-factory/platform-factory/blob/main/docs/security.md) and what still needs human judgment.
-- [Explore the three-cluster architecture](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/trial-layout.md) and [plan a Google Cloud installation](https://github.com/platform-factory/platform-factory/blob/main/docs/installation.md).
+When you book a ride in a Waymo, you choose the destination and leave the driving to the car. The service has limits on where it can take you. We think routine infrastructure work should feel the same way.
 
-## Start with these repositories
+Suppose the Orders team needs to ship a fix. A developer or coding agent proposes a new version of the API. The team can release it to development without permission to administer the cluster, change the network or create a VM.
 
-| I want to | Start here |
+Kubernetes checks the approved image and workload identity. The API starts private. **Publishing it to the internet or granting it access to payment data requires a separate decision.**
+
+## One engineering environment
+
+| Capability | What the platform provides |
 |---|---|
-| Understand the design and try it locally | [platform-factory](https://github.com/platform-factory/platform-factory) |
-| Register a workload and inspect the running example | [platform-domains](https://github.com/platform-factory/platform-domains) · [hello-world](https://github.com/platform-factory/hello-world) |
-| Review deployment controls | [platform-config](https://github.com/platform-factory/platform-config/tree/main/fleet) |
-| Set up the management cluster and add an environment | [platform-bootstrap](https://github.com/platform-factory/platform-bootstrap/tree/main/management) · [platform-management](https://github.com/platform-factory/platform-management) |
+| Compute | [Container profiles](https://github.com/platform-factory/platform-domains#bring-your-own-container) for HTTP services, workers, batch jobs and scheduled tasks |
+| Infrastructure | A Kubernetes namespace and a Google Cloud project for each domain in each environment |
+| Delivery | [Builds and image scanning](https://github.com/platform-factory/platform-workflows), with separate release and rollback decisions for each environment |
+| Networking | A shared network per environment, private services and [explicit route requests](https://github.com/platform-factory/edge-config/tree/main/fleet) |
+| Security | Scoped team access, workload identities and [admission policies](https://github.com/platform-factory/platform-config/tree/main/fleet) |
+| Observability | A [development OpenTelemetry collector](https://github.com/platform-factory/platform-config/tree/main/fleet/observability) for logs, metrics and traces |
 
-**[Preview 0.1.0](https://github.com/platform-factory/platform-factory/releases/tag/v0.1.0)** covers a private Google Cloud pilot using a separate .NET service. Development deployed and rolled back while the management Argo CD application controller was paused. Staging kept its original image and pod. [See the results and limits](https://github.com/platform-factory/platform-factory/blob/main/docs/validation.md).
+## How the Google Cloud pilot works
 
-[Project home](https://github.com/platform-factory/platform-factory) · [Repository guide](https://github.com/platform-factory/platform-factory#the-repos) · [Discussions](https://github.com/platform-factory/platform-factory/discussions) · [Security](https://github.com/platform-factory/.github/blob/main/SECURITY.md)
+[![Terraform bootstraps the management cluster. Management provisions separate development and staging clusters. Each runs its own Argo CD and selects its own release.](https://raw.githubusercontent.com/platform-factory/.github/main/profile/architecture.svg)](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/trial-layout.md)
+
+During a [live release and rollback](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/development-pilot.md#independent-releases), we paused the management Argo CD application controller. Development deployed a new image and restored the previous one. Staging kept serving the same image from the same pod.
+
+**[Preview 0.1.0](https://github.com/platform-factory/platform-factory/releases/tag/v0.1.0)** covers a private .NET service. Initial setup required manual steps. Independent team approval, public traffic and production recovery remain unverified. [Read the results and limits](https://github.com/platform-factory/platform-factory/blob/main/docs/validation.md).
+
+## Get started
+
+- **Try it locally.** [Run a Python service and simulate registration](https://github.com/platform-factory/platform-domains#run-the-local-trial) without a cloud account.
+- **Follow a release.** Trace [Hello World](https://github.com/platform-factory/hello-world) from [build to rollback](https://github.com/platform-factory/platform-factory/blob/main/docs/design/workload-delivery.md).
+- **Plan an installation.** Start with the [installation guide](https://github.com/platform-factory/platform-factory/blob/main/docs/installation.md), then review [Terraform bootstrap](https://github.com/platform-factory/platform-bootstrap/tree/main/management) and [environment provisioning](https://github.com/platform-factory/platform-management).
+
+[Project home](https://github.com/platform-factory/platform-factory) · [Eight design decisions](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/README.md) · [Discussions](https://github.com/platform-factory/platform-factory/discussions) · [Report a security concern](https://github.com/platform-factory/.github/blob/main/SECURITY.md)
