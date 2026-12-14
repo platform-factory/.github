@@ -1,6 +1,7 @@
+import json
 import unittest
 
-from enterprise import differences
+from enterprise import _unique, differences
 
 
 class Protection(unittest.TestCase):
@@ -29,6 +30,20 @@ class Protection(unittest.TestCase):
             )
         ]
         self.assertEqual(differences(rules, sources, required), [])
+        for value in (True, 1.0):
+            review["required_approving_review_count"] = value
+            self.assertTrue(differences(rules, sources, required))
+            review["required_approving_review_count"] = 1
+            sources["1"]["id"] = value
+            self.assertTrue(differences(rules, sources, required))
+            sources["1"]["id"] = 1
+        rows = checks["required_status_checks"]
+        rows.append({"context": "render and refuse", "integration_id": 2})
+        self.assertTrue(differences(rules, sources, required))
+        rows.pop()
+        rows[0]["integration_id"] = 15368.0
+        self.assertTrue(differences(rules, sources, required))
+        rows[0]["integration_id"] = 15368
         self.assertTrue(differences(rules, sources, {"render and refuse": 2}))
         self.assertTrue(differences(rules, {}, required))
         self.assertTrue(differences(rules[:-1], sources, required))
@@ -42,3 +57,7 @@ class Protection(unittest.TestCase):
             differences(rules, sources, required),
             ["source missing, inactive or permits bypass"],
         )
+
+    def test_duplicate_export_keys_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Duplicate field"):
+            json.loads('{"required": 12, "required": 34}', object_pairs_hook=_unique)
