@@ -56,3 +56,19 @@ written the same way. The rule is about responsibility, not tools:
 Submissions that read as unchecked generated text are closed without a
 detailed reply, because checking them would cost more than writing the
 fix.
+
+## Enterprise installations
+
+Use the organization members team for reading and proposing changes by default.
+For a restricted repository the approved private list controls who can discover,
+read or propose changes. Use a private fork and a pull request where available.
+Contact the owning team through the internal channel for a repository you cannot
+access. Do not disclose restricted names or contents in public issues.
+
+An organization member can propose a change without joining the review team.
+Only the existing owners can approve a final revision. Required checks run on
+every proposed change. Review ownership files, check definitions and workflow
+edits under existing platform authority. Require independent security and
+platform reviewers for policy authority changes. A contribution or review never
+grants cloud access. The enterprise identity administrator retains responsibility
+for membership, MFA coverage, recovery and offboarding evidence.

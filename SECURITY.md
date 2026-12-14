@@ -65,3 +65,7 @@ platform runs, merge what it should not, or read what it should keep:
 - **Supported version: `main`.** Milestone tags and releases record the
   state at a point in time and are not patched. Fixes land on `main`,
   without rewriting history.
+
+## Operating an enterprise installation
+
+Use the enterprise incident channel and backup responder for running workloads, misrouted audit events and suspected disclosure. Keep operational details and private exceptions in the protected case system. The enterprise security team coordinates cross-domain incidents. The owning service team handles applications and platform engineering handles shared components. Confirm delivery and acknowledgement separately. Review ownership and check changes through the existing protected authority. The adopting enterprise owns MFA and recovery assurance.
