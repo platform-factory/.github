@@ -10,7 +10,7 @@ Platform Factory is an opinionated engineering environment for building, deployi
 
 When you book a ride in a Waymo, you choose the destination and leave the driving to the car. The service has limits on where it can take you. We think routine infrastructure work should feel the same way.
 
-Suppose the Orders team needs to ship a fix. A developer or coding agent proposes a new version of the API. The team can release it to development without permission to administer the cluster, change the network or create a VM.
+Suppose the Orders team needs to ship a fix. A developer or coding agent proposes a release in Git. After approval, the development cluster’s Argo CD deploys the selected version. The developer needs no permission to administer the cluster, create a VM or change the network.
 
 Kubernetes checks the approved image and workload identity. The API starts private. **Publishing it to the internet or granting it access to payment data requires a separate decision.**
 
@@ -18,14 +18,16 @@ Kubernetes checks the approved image and workload identity. The API starts priva
 
 | Capability | What the platform provides |
 |---|---|
-| Compute | [Container profiles](https://github.com/platform-factory/platform-domains#bring-your-own-container) for HTTP services, workers, batch jobs and scheduled tasks |
-| Infrastructure | A Kubernetes namespace and a Google Cloud project for each domain in each environment |
-| Delivery | [Builds and image scanning](https://github.com/platform-factory/platform-workflows), with separate release and rollback decisions for each environment |
+| Compute | [Try four profiles locally](https://github.com/platform-factory/platform-domains/tree/bc92863f054a097a82ec68052dd44acfc3836dcb#bring-your-own-container) for HTTP services, workers, batch jobs and scheduled tasks |
+| Infrastructure | Each domain gets its own namespace and Google Cloud project per environment. The pilot provisions Orders. |
+| Delivery | [Build and scan Hello World](https://github.com/platform-factory/platform-workflows), then select a release or rollback separately in each environment |
 | Networking | A shared network per environment, private services and [explicit route requests](https://github.com/platform-factory/edge-config/tree/main/fleet) |
-| Security | Scoped team access, workload identities and [admission policies](https://github.com/platform-factory/platform-config/tree/main/fleet) |
+| Security | Workload identities, [admission policies](https://github.com/platform-factory/platform-config/tree/main/fleet) and an optional read-only role for the team |
 | Observability | A [development OpenTelemetry collector](https://github.com/platform-factory/platform-config/tree/main/fleet/observability) for logs, metrics and traces |
 
 ## How the Google Cloud pilot works
+
+The pilot runs a private, platform-owned Hello World service in Orders. The demo creates a repository on your laptop after simulated owner approval. The [validation summary](https://github.com/platform-factory/platform-factory/blob/v0.2.0/docs/validation.md) covers what still needs a real team.
 
 [![Terraform bootstraps the management cluster. Management provisions separate development and staging clusters. Each runs its own Argo CD and selects its own release.](https://raw.githubusercontent.com/platform-factory/.github/main/profile/architecture.svg)](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/trial-layout.md)
 
@@ -35,8 +37,8 @@ During a [live release and rollback](https://github.com/platform-factory/platfor
 
 ## Get started
 
-- **Try it locally.** [Run a Python service and simulate registration](https://github.com/platform-factory/platform-factory/blob/v0.2.0/docs/TRY-IT.md#try-a-domain-registration) without a cloud account.
+- **Try it locally.** [Run a Python service and simulate registration](https://github.com/platform-factory/platform-factory/blob/v0.2.0/docs/TRY-IT.md#run-the-python-demo) without a cloud account.
 - **Follow a release.** Trace [Hello World](https://github.com/platform-factory/hello-world) from [build to rollback](https://github.com/platform-factory/platform-factory/blob/main/docs/design/workload-delivery.md).
-- **Plan an installation.** Start with the [installation guide](https://github.com/platform-factory/platform-factory/blob/v0.2.0/docs/installation.md), then review [Terraform bootstrap](https://github.com/platform-factory/platform-bootstrap/tree/b32823c70b1f29936e7de1138b1f2d68d2b8e264/management) and [environment provisioning](https://github.com/platform-factory/platform-management/tree/52e439c7bd28d2fd14502dfa9e6b0a9fac1e18f9).
+- **Plan an installation.** Start with the [installation guide](https://github.com/platform-factory/platform-factory/blob/4f83542086c82b1a6b646b2a186db197bf6708b3/docs/installation.md), then review [Terraform bootstrap](https://github.com/platform-factory/platform-bootstrap/tree/3ba295c2eb24033fcec347cf5c367ad200e16ed0/management) and [environment provisioning](https://github.com/platform-factory/platform-management/tree/6ecfe5fd7c6096d877b6c1649a9d2cbb790a8a86).
 
 [Project home](https://github.com/platform-factory/platform-factory) · [Eight design decisions](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/README.md) · [Discussions](https://github.com/platform-factory/platform-factory/discussions) · [Report a security concern](https://github.com/platform-factory/.github/blob/main/SECURITY.md)
