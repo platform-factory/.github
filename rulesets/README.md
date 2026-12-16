@@ -52,7 +52,6 @@ name alone cannot prove which workflow revision ran.
 | Repository | Required job |
 | --- | --- |
 | .github | rules |
-| platform-policies | offline |
 | platform-domains | registry |
 | platform-management | render |
 | platform-workflows | verify registered builds |
