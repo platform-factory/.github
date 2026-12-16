@@ -30,3 +30,39 @@ before it was switched on
 `class-wall` stays disabled and is not deleted; read on 2026-11-29, neither
 history has a later version. This note changes no ruleset, so it adds no
 JSON.
+
+## Compare a proposed enterprise baseline
+
+From a trusted installation, export the effective rules for main, each source
+ruleset keyed by decimal ID with its bypass actors, and a separately approved
+map of check names to numeric App IDs. Run the following from the organization
+defaults repository. The command reports missing requirements and exits nonzero
+on drift. Never use the candidate branch for validator code or mandatory inputs.
+
+```sh
+python3 -B rulesets/enterprise.py effective.json sources.json required.json
+```
+
+Start with the following GitHub Actions jobs (App ID 15368 for GitHub.com).
+Confirm names and issuers in a disposable installation before requiring them.
+Preserve additional existing checks. An independent security integration must
+also verify the policy approval quorum and trust pins. A workflow with a matching
+name alone cannot prove which workflow revision ran.
+
+| Repository | Required job |
+| --- | --- |
+| .github | rules |
+| platform-policies | offline |
+| platform-domains | registry |
+| platform-management | render |
+| platform-workflows | verify registered builds |
+| platform-bootstrap | verify-registry |
+| platform-config | render and refuse |
+| platform-factory | evidence |
+| Application and template repositories | verify |
+
+For example the platform-config file starts with `{"render and refuse":15368}`.
+Keep the policy comparison nonblocking until its separate activation conditions
+are met. Use the generated repository worker for classical branch protection.
+The comparison above covers rulesets only. Retain independent readbacks for
+actual team membership, ownership patterns, workflow origins and permissions.
