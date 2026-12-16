@@ -1,4 +1,2 @@
-* @platform-factory/platform
-/.github/ @platform-factory/security
-/rulesets/ @platform-factory/security
-/SECURITY.md @platform-factory/security
+# Public repository notifications only. Adopters must configure their own owners.
+* @thecloudgeek
