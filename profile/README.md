@@ -22,11 +22,11 @@ Kubernetes rejects images from anywhere the platform has not approved. The servi
 
 **One change has gone all the way from merge to production.** On 27 December 2026, a merge to [Hello World](https://github.com/platform-factory/hello-world) reached development by itself in about six minutes. One pull request moved it to staging, a second moved it to production, and a third rolled production back in under two minutes. [The live run](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/live-run.md) has the times and what went wrong.
 
-**There is no public demo to click.** Hello World has a web address, but Cloudflare asks every visitor to sign in, and only members of this project's Cloudflare account can. Production's gateway [refuses anyone who goes around Cloudflare](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/sign-in-page.md).
+**There is no public demo to click.** Hello World has a web address, but Cloudflare asks every visitor to sign in. Its rule admits only members of this project's Cloudflare account. Production's gateway [refuses anyone who goes around Cloudflare](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/sign-in-page.md).
 
 ### What this does not show
 
-- **A second person approving anything.** The project has one maintainer. The approval rules for production releases and public addresses exist, but they are switched off.
+- **A second person approving anything.** The project has one maintainer, so no rule asks for a second approval of a production release or a public address today.
 - **Real use.** Hello World is one small service with fixed text and no data. It runs as one copy. Our release checks sent it at most about ten requests a second.
 - **Day-to-day operations.** Alerts to a person on call and recovery of a whole cluster are untested.
 
