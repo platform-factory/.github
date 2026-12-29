@@ -51,7 +51,7 @@ name alone cannot prove which workflow revision ran.
 | platform-workflows | verify image builds |
 | platform-bootstrap | verify-registry |
 | platform-config | render and refuse |
-| platform-factory | evidence |
+| platform-factory | links |
 | Application and template repositories | verify |
 
 For example the platform-config file starts with `{"render and refuse":15368}`.
