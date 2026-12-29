@@ -27,7 +27,7 @@ These hold for every contribution, from the maintainer or anyone else:
 - **Provenance:** this is a from-scratch, generic pattern: no client or
   employer code, config, or data. Please keep it that way: no names of
   clients, employers or internal projects, and no claim that any of this
-  ran in production outside this project.
+  ran in production.
 
 A pull request that breaks one of these is closed with a pointer to the
 rule, not merged with a fix-up.
