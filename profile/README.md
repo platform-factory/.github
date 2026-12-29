@@ -4,41 +4,49 @@
 
 Platform Factory is an opinionated engineering environment for building, deploying and operating containerized software on Kubernetes. Product teams own their applications. Platform teams define where those applications can run and what they can access.
 
-[Run the Python demo](https://github.com/platform-factory/platform-factory/blob/v0.2.0/docs/TRY-IT.md#run-the-python-demo) · [Explore the architecture](https://github.com/platform-factory/platform-factory/blob/main/docs/diagrams/management.md) · [See the security controls](https://github.com/platform-factory/platform-factory/blob/main/docs/security.md)
+[Run the Python demo](https://github.com/platform-factory/platform-factory/blob/main/docs/TRY-IT.md#run-the-python-demo) · [Explore the architecture](https://github.com/platform-factory/platform-factory/blob/main/docs/diagrams/management.md) · [See the security controls](https://github.com/platform-factory/platform-factory/blob/main/docs/security.md)
 
 ## Take away the steering wheel
 
 When you book a ride in a Waymo, you choose the destination and leave the driving to the car. The service has limits on where it can take you. We think routine infrastructure work should feel the same way.
 
-Suppose the Orders team needs to ship a fix. A developer or coding agent proposes a release in Git. After approval, the development cluster’s Argo CD deploys the selected version. The developer needs no permission to administer the cluster, create a VM or change the network.
+Suppose the Orders team needs to ship a fix. A developer or coding agent opens a pull request in the service's own repository. After the merge, the new version reaches the development cluster by itself. A pull request moves it to staging, and another moves it to production. The developer needs no permission to administer a cluster, create a VM or change the network.
 
-Kubernetes checks the approved image and workload identity. The API starts private. **Publishing it to the internet or granting it access to payment data requires a separate decision.**
+Kubernetes rejects images from anywhere the platform has not approved. The service starts private. **Publishing it to the internet or giving it access to more data requires a separate decision.**
+
+## How it works on Google Cloud
+
+[![Terraform builds the management cluster. Management builds separate development, staging and production clusters. Each runs its own Argo CD. A merge updates development. A pull request updates staging, and another updates production.](https://raw.githubusercontent.com/platform-factory/.github/main/profile/architecture.svg)](https://github.com/platform-factory/platform-factory/blob/main/docs/diagrams/management.md)
+
+**As of 28 December 2026, four clusters are running: management, development, staging and production.** Terraform builds management. Config Connector, which runs there, builds the other three. Each of those has its own network and its own Argo CD, the tool that keeps a cluster matching what Git says.
+
+**One change has gone all the way from merge to production.** On 27 December 2026, a merge to [Hello World](https://github.com/platform-factory/hello-world) reached development by itself in about six minutes. One pull request moved it to staging, a second moved it to production, and a third rolled production back in under two minutes. [The live run](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/live-run.md) has the times and what went wrong.
+
+**There is no public demo to click.** Hello World has a web address, but Cloudflare asks every visitor to sign in, and only members of this project's Cloudflare account can. Production's gateway [refuses anyone who goes around Cloudflare](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/sign-in-page.md).
+
+### What this does not show
+
+- **A second person approving anything.** The project has one maintainer. The approval rules for production releases and public addresses exist, but they are switched off.
+- **Real use.** Hello World is one small service with fixed text and no data. It runs as one copy. Our release checks sent it at most about ten requests a second.
+- **Day-to-day operations.** Alerts to a person on call and recovery of a whole cluster are untested.
 
 ## One engineering environment
 
 | Capability | What the platform provides |
 |---|---|
-| Compute | [Try four profiles locally](https://github.com/platform-factory/platform-domains/tree/bc92863f054a097a82ec68052dd44acfc3836dcb#bring-your-own-container) for HTTP services, workers, batch jobs and scheduled tasks |
-| Infrastructure | Each domain gets its own namespace and Google Cloud project per environment. The pilot provisions Orders. |
-| Delivery | [Build and scan Hello World](https://github.com/platform-factory/platform-workflows), then select a release or rollback separately in each environment |
-| Networking | A shared network per environment, private services and [explicit route requests](https://github.com/platform-factory/edge-config/tree/main/fleet) |
-| Security | Workload identities, [admission policies](https://github.com/platform-factory/platform-config/tree/main/fleet) and an optional read-only role for the team |
-| Observability | A [development OpenTelemetry collector](https://github.com/platform-factory/platform-config/tree/main/fleet/observability) for logs, metrics and traces |
-
-## How the Google Cloud pilot works
-
-The pilot runs a private, platform-owned Hello World service in Orders. The demo creates a repository on your laptop after simulated owner approval. The [validation summary](https://github.com/platform-factory/platform-factory/blob/v0.2.0/docs/validation.md) covers what still needs a real team.
-
-[![Terraform bootstraps the management cluster. Management provisions separate development and staging clusters. Each runs its own Argo CD and selects its own release.](https://raw.githubusercontent.com/platform-factory/.github/main/profile/architecture.svg)](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/trial-layout.md)
-
-During a [live release and rollback](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/development-pilot.md#independent-releases), we paused the management Argo CD application controller. Development deployed a new image and restored the previous one. Staging kept serving the same image from the same pod.
-
-**[Preview 0.2.0](https://github.com/platform-factory/platform-factory/releases/tag/v0.2.0)** includes a Python demo and a [snapshot of nine repositories](https://github.com/platform-factory/platform-factory/blob/v0.2.0/docs/releases/v0.2.0/README.md). In a prepared installation, one development request went from merge to a verified private response in 19 minutes 59 seconds. Replaying it kept the same projects, cluster and running pod. The test used a preapproved workload and a registry watcher. [Results and limits](https://github.com/platform-factory/platform-factory/blob/v0.2.0/docs/validation.md)
+| Compute | [Four container profiles](https://github.com/platform-factory/platform-factory/blob/main/docs/design/workload-delivery.md#bring-your-own-container) to try locally: HTTP services, workers, batch jobs and scheduled tasks |
+| Infrastructure | Each domain, such as Orders, gets its own namespace and Google Cloud project in each environment |
+| Delivery | A [shared workflow](https://github.com/platform-factory/platform-workflows) builds, scans and publishes the image. [The service's own repository](https://github.com/platform-factory/platform-factory/blob/main/docs/design/workload-delivery.md#how-a-release-moves) names the image each environment runs. |
+| Networking | A network per environment, private services and a [separate request for a public address](https://github.com/platform-factory/edge-config) |
+| Security | An identity for each workload, [rules on what each cluster allows to run](https://github.com/platform-factory/platform-config/tree/main/fleet) and an optional read-only role for the team |
+| Observability | An [OpenTelemetry collector](https://github.com/platform-factory/platform-config/tree/main/fleet/observability) for logs, metrics and traces, tried in development |
 
 ## Get started
 
-- **Try it locally.** [Run a Python service and simulate registration](https://github.com/platform-factory/platform-factory/blob/v0.2.0/docs/TRY-IT.md#run-the-python-demo) without a cloud account.
-- **Follow a release.** Trace [Hello World](https://github.com/platform-factory/hello-world) from [build to rollback](https://github.com/platform-factory/platform-factory/blob/main/docs/design/workload-delivery.md).
-- **Plan an installation.** Start with the [installation guide](https://github.com/platform-factory/platform-factory/blob/4f83542086c82b1a6b646b2a186db197bf6708b3/docs/installation.md), then review [Terraform bootstrap](https://github.com/platform-factory/platform-bootstrap/tree/3ba295c2eb24033fcec347cf5c367ad200e16ed0/management) and [environment provisioning](https://github.com/platform-factory/platform-management/tree/6ecfe5fd7c6096d877b6c1649a9d2cbb790a8a86).
+- **Try it locally.** [Run a Python service and simulate registration](https://github.com/platform-factory/platform-factory/blob/main/docs/TRY-IT.md#run-the-python-demo) without a cloud account.
+- **Follow a release.** Trace [Hello World](https://github.com/platform-factory/hello-world) from [merge to rollback](https://github.com/platform-factory/platform-factory/blob/main/docs/design/workload-delivery.md).
+- **Plan an installation.** Start with the [installation guide](https://github.com/platform-factory/platform-factory/blob/main/docs/installation.md), then read how [Terraform builds management](https://github.com/platform-factory/platform-bootstrap/tree/main/management) and how [management builds the environments](https://github.com/platform-factory/platform-management).
 
-[Project home](https://github.com/platform-factory/platform-factory) · [Eight design decisions](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/README.md) · [Discussions](https://github.com/platform-factory/platform-factory/discussions) · [Report a security concern](https://github.com/platform-factory/.github/blob/main/SECURITY.md)
+This is a from-scratch, generic pattern: no client or employer code, config, or data.
+
+[Project home](https://github.com/platform-factory/platform-factory) · [Design decisions](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/README.md) · [Discussions](https://github.com/platform-factory/platform-factory/discussions) · [Report a security concern](https://github.com/platform-factory/.github/blob/main/SECURITY.md)

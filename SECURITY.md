@@ -13,17 +13,15 @@ Open the affected repository’s Security tab and choose **Report a vulnerabilit
 | `platform-domains` | <https://github.com/platform-factory/platform-domains/security/advisories/new> |
 | `platform-workflows` | <https://github.com/platform-factory/platform-workflows/security/advisories/new> |
 | `template-dotnet-webapi` | <https://github.com/platform-factory/template-dotnet-webapi/security/advisories/new> |
+| `template-container` | <https://github.com/platform-factory/template-container/security/advisories/new> |
 | `hello-world` | <https://github.com/platform-factory/hello-world/security/advisories/new> |
 | `platform-bootstrap` | <https://github.com/platform-factory/platform-bootstrap/security/advisories/new> |
 | `platform-config` | <https://github.com/platform-factory/platform-config/security/advisories/new> |
-| `platform-roles` | <https://github.com/platform-factory/platform-roles/security/advisories/new> |
-| `systems` | <https://github.com/platform-factory/systems/security/advisories/new> |
+| `platform-policies` | <https://github.com/platform-factory/platform-policies/security/advisories/new> |
 | `edge-config` | <https://github.com/platform-factory/edge-config/security/advisories/new> |
-| `svc-hello` | <https://github.com/platform-factory/svc-hello/security/advisories/new> |
-| `svc-ledger` | <https://github.com/platform-factory/svc-ledger/security/advisories/new> |
 | `.github` | <https://github.com/platform-factory/.github/security/advisories/new> |
 
-For archived repositories, including `template-service` and `svc-onboard`, use the [private project form](https://github.com/platform-factory/platform-factory/security/advisories/new).
+For a repository that is not in the table, use the [private project form](https://github.com/platform-factory/platform-factory/security/advisories/new).
 
 If you are not sure which repository is affected, pick the closest one and
 say so in the report.
@@ -42,17 +40,17 @@ platform runs, merge what it should not, or read what it should keep:
 - rulesets and CODEOWNERS, and any way round the approval they are meant
   to require
 - the ruleset records in `.github` (`rulesets/`)
-- Terraform (`platform-bootstrap`, `platform-roles`) that would expose a
-  cloud project or grant more than it says, if applied as documented
+- Terraform (`platform-bootstrap`) that would expose a cloud project or grant
+  more than it says, if applied as documented
 - workload admission policies, registration controls and the management installer
-- Kyverno rules in the earlier single-cluster build
+- the route files, checks and gateway settings that decide what is public
 - a secret, key or personal detail committed to any repository
 
 ## Out of scope
 
 - The project’s running clusters and cloud projects. Report concerns about their configuration using the repository files.
 - Weaknesses in upstream projects (GitHub, Google Cloud, Argo CD, Config
-  Connector, Kyverno and the rest). Please report those upstream.
+  Connector and the rest). Please report those upstream.
 - Findings that need an account that already has write access here.
 - Automated scanner output with no explanation of how it could be used.
 

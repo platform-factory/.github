@@ -1,10 +1,10 @@
 # Ruleset records
 
-The JSON of a repository's ruleset, recorded by hand as `gh api` returns it,
-before and after each change (ADR-0021 §10). It lives here, in a repo other
-than the one whose rules it describes. With one human, the record and the
-rules have the same author, so the ruleset history endpoint is the read that
-does not depend on this record:
+A ruleset is GitHub's list of conditions a change must meet before it can
+merge. The files here are the JSON of one repository's ruleset, recorded by
+hand as `gh api` returns it, before and after each change. They live in a
+different repository from the one they describe. With one maintainer, the
+records and the rules have the same author, so check GitHub's own history too:
 
     gh api repos/platform-factory/<repo>/rulesets/<id>/history
 
@@ -12,24 +12,19 @@ Files are named `<UTC time>-<step>-<before|after|history>-<change>.json`.
 
 ## edge-config, ruleset 20204888 (`main-protection`)
 
+`edge-config` decides which services have a public address.
+
 | Step | Change | History version |
 |---|---|---|
-| 01 → 02 | C-09: required reviewers, team `security`, one approval, `external/**` | 45124681 → 55281350 |
-| 03 → 04 | C-10: `route files` (GitHub Actions) becomes a required status check, after it failed on #10–#17 and passed on #6–#9 | 55281350 → 55281693 |
-| 05 → 06 → 08 | C-13's flip, 2026-11-03: the `security` approval for `external/**` lifted at 19:10:50Z so edge-config#7 could merge without `--admin` (merged 19:10:58Z, `b1c3f99`), and restored at 19:11:00Z; 08 equals 05. One person cannot give the approval (C-09) | 55281693 → 56118778 → 56118811 |
-| 09 → 10 | ADR-0023 §2's guard, 2026-11-11: `.github/**` added to the `security` team's required-review patterns, beside `external/**`, so a pull request that edits the workflow producing `route files` needs the approval. Read on edge-config#19 afterwards: CLEAN before, BLOCKED with `security` requested after | 56118811 → 57378541 |
+| 01 → 02 | 29 October 2026: a change under `external/` needs one approval from the `security` team | 45124681 → 55281350 |
+| 03 → 04 | 29 October 2026: `route files` becomes a required check, after it had failed on bad routes and passed on good ones | 55281350 → 55281693 |
+| 05 → 06 → 08 | 3 November 2026: the approval lifted for ten seconds so [edge-config#7](https://github.com/platform-factory/edge-config/pull/7) could merge, then restored. The only member of `security` had written that pull request and cannot approve their own. 08 equals 05 | 55281693 → 56118778 → 56118811 |
+| 09 → 10 | 11 November 2026: the approval also covers `.github/`, so a pull request cannot weaken the workflow that checks it | 56118811 → 57378541 |
 
-## svc-hello
-
-*2026-11-29:* The files under `rulesets/svc-hello/` were recorded for M4 on
-2026-11-15: `class-wall` (27338953) created, disabled (history version
-57915025), and `go-test` made a required check in `main-protection`
-(20204893; 45124685 → 57915741). They are records of a milestone dropped
-before it was switched on
-([entry](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/m4-factory-slice.md)).
-`class-wall` stays disabled and is not deleted; read on 2026-11-29, neither
-history has a later version. This note changes no ruleset, so it adds no
-JSON.
+**The approval has been off since 26 December 2026**, because `security` still
+has one member. That change has no file here. `route files` is still required.
+To switch the approval back on, use the required reviewers in the
+[step 10 file](edge-config/20261111T215153Z-10-after-workflow-reviewers.json).
 
 ## Compare a proposed enterprise baseline
 
