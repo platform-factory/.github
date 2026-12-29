@@ -11,6 +11,7 @@ Open the affected repository’s Security tab and choose **Report a vulnerabilit
 | `platform-factory` | <https://github.com/platform-factory/platform-factory/security/advisories/new> |
 | `platform-management` | <https://github.com/platform-factory/platform-management/security/advisories/new> |
 | `platform-apps` | <https://github.com/platform-factory/platform-apps/security/advisories/new> |
+| `platform-blueprints` | <https://github.com/platform-factory/platform-blueprints/security/advisories/new> |
 | `platform-domains` | <https://github.com/platform-factory/platform-domains/security/advisories/new> |
 | `platform-workflows` | <https://github.com/platform-factory/platform-workflows/security/advisories/new> |
 | `template-dotnet-webapi` | <https://github.com/platform-factory/template-dotnet-webapi/security/advisories/new> |

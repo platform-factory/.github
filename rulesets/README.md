@@ -47,6 +47,8 @@ name alone cannot prove which workflow revision ran.
 | --- | --- |
 | .github | rules |
 | platform-apps | service files |
+| platform-blueprints | chart |
+| edge-config | route files |
 | platform-domains | registry |
 | platform-management | render |
 | platform-workflows | verify image builds |

@@ -2,7 +2,7 @@ blank_issues_enabled: false
 contact_links:
   - name: Ask a question
     url: https://github.com/platform-factory/platform-factory/discussions/categories/q-a
-    about: Ask about workload registration, releases or running the platform.
+    about: Ask about adding a service, releases or running the platform.
   - name: Discuss a design change or test result
     url: https://github.com/platform-factory/platform-factory/discussions
     about: Describe your use case, the change you propose and how to verify it.
