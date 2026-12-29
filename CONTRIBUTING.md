@@ -15,14 +15,15 @@ Report vulnerabilities through the [private reporting process](SECURITY.md). Ron
 
 These hold for every contribution, from the maintainer or anyone else:
 
-- **ADRs are never edited once they are on `main`.** A decision that turns
-  out wrong is superseded by a new ADR that says so and links the old one.
-- **The claims register is append-only.** New text goes in as a dated
-  section; earlier text is never reworded or deleted.
-- **Grades change only through a build-log entry** that links the
-  evidence.
-- **History is not rewritten.** A mistake is fixed at the latest commit,
-  with a dated note where the repository's practice calls for one.
+- **A decision that changes gets a new record.** Each ADR (architecture
+  decision record) explains one design choice. If the choice turns out
+  wrong, a new ADR says so and links the old one. Fixing a link or a typo
+  in an ADR is fine.
+- **Test results stay as recorded.** A build-log entry reports what happened
+  on its date. Correct a mistake with a dated note, not by rewording the
+  result.
+- **Commit history is not rewritten.** A mistake is fixed at the latest
+  commit.
 - **Provenance:** this is a from-scratch, generic pattern: no client or
   employer code, config, or data. Please keep it that way: no names of
   clients, employers or internal projects, and no claim that any of this
