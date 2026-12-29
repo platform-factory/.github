@@ -26,7 +26,7 @@ Kubernetes rejects images from anywhere the platform has not approved. The servi
 
 ### What this does not show
 
-- **A second person approving anything.** The project has one maintainer, so no rule asks for a second approval of a production release or a public address today.
+- **A second person approving anything.** The project has one maintainer, so no rule asks for a second approval of a production release, a new service or a public address today.
 - **Real use.** Hello World is one small service with fixed text and no data. It runs as one copy. Our release checks sent it at most about ten requests a second.
 - **Day-to-day operations.** Alerts to a person on call and recovery of a whole cluster are untested.
 
@@ -34,7 +34,7 @@ Kubernetes rejects images from anywhere the platform has not approved. The servi
 
 | Capability | What the platform provides |
 |---|---|
-| Compute | [Four container profiles](https://github.com/platform-factory/platform-factory/blob/main/docs/design/workload-delivery.md#bring-your-own-container) to try locally: HTTP services, workers, batch jobs and scheduled tasks |
+| Compute | Four kinds of container: HTTP services, workers, batch jobs and scheduled tasks. [One short file](https://github.com/platform-factory/platform-factory/blob/main/docs/design/workload-delivery.md#add-a-service) in [platform-apps](https://github.com/platform-factory/platform-apps) puts a service on the platform. |
 | Infrastructure | Each domain, such as Orders, gets its own namespace and Google Cloud project in each environment. Orders is the only one set up today. |
 | Delivery | A [shared workflow](https://github.com/platform-factory/platform-workflows) builds, scans and publishes the image. [The service's own repository](https://github.com/platform-factory/platform-factory/blob/main/docs/design/workload-delivery.md#how-a-release-moves) names the image each environment runs. |
 | Networking | A network per environment, private services and a [separate request for a public address](https://github.com/platform-factory/edge-config) |
@@ -43,7 +43,7 @@ Kubernetes rejects images from anywhere the platform has not approved. The servi
 
 ## Get started
 
-- **Try it locally.** [Run a Python service and simulate registration](https://github.com/platform-factory/platform-factory/blob/main/docs/TRY-IT.md#run-the-python-demo) without a cloud account.
+- **Try it locally.** [Run a Python service and write a new service's first files](https://github.com/platform-factory/platform-factory/blob/main/docs/TRY-IT.md) without a cloud account.
 - **Follow a release.** Trace [Hello World](https://github.com/platform-factory/hello-world) from [merge to rollback](https://github.com/platform-factory/platform-factory/blob/main/docs/design/workload-delivery.md).
 - **Plan an installation.** Start with the [installation guide](https://github.com/platform-factory/platform-factory/blob/main/docs/installation.md), then read how [Terraform builds management](https://github.com/platform-factory/platform-bootstrap/tree/main/management) and how [management builds the environments](https://github.com/platform-factory/platform-management).
 

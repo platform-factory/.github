@@ -46,6 +46,7 @@ name alone cannot prove which workflow revision ran.
 | Repository | Required job |
 | --- | --- |
 | .github | rules |
+| platform-apps | service files |
 | platform-domains | registry |
 | platform-management | render |
 | platform-workflows | verify image builds |
@@ -55,6 +56,5 @@ name alone cannot prove which workflow revision ran.
 | Application and template repositories | verify |
 
 For example the platform-config file starts with `{"render and refuse":15368}`.
-Use the generated repository worker for classical branch protection.
 The comparison above covers rulesets only. Retain independent readbacks for
 actual team membership, ownership patterns, workflow origins and permissions.
