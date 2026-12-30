@@ -21,7 +21,6 @@ Open the affected repository’s Security tab and choose **Report a vulnerabilit
 | `hello-world` | <https://github.com/platform-factory/hello-world/security/advisories/new> |
 | `platform-bootstrap` | <https://github.com/platform-factory/platform-bootstrap/security/advisories/new> |
 | `platform-config` | <https://github.com/platform-factory/platform-config/security/advisories/new> |
-| `platform-policies` | <https://github.com/platform-factory/platform-policies/security/advisories/new> |
 | `edge-config` | <https://github.com/platform-factory/edge-config/security/advisories/new> |
 | `.github` | <https://github.com/platform-factory/.github/security/advisories/new> |
 
