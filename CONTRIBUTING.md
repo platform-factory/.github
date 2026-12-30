@@ -5,7 +5,7 @@ no CONTRIBUTING file of its own.
 
 ## Propose a change
 
-[Try the registration flow](https://github.com/platform-factory/platform-factory/blob/main/docs/TRY-IT.md) or [review the security controls](https://github.com/platform-factory/platform-factory/blob/main/docs/security.md). Open a pull request in the repository that owns the change.
+[Try it on a laptop](https://github.com/platform-factory/platform-factory/blob/main/docs/TRY-IT.md) or [review the security controls](https://github.com/platform-factory/platform-factory/blob/main/docs/security.md). Open a pull request in the repository that owns the change.
 
 For a larger change, [start a discussion](https://github.com/platform-factory/platform-factory/discussions). Include what you tried, the result you expected and a way to verify the change. For a problem in a published result, link the original evidence and your proposed test.
 
