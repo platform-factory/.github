@@ -10,6 +10,7 @@ Open the affected repository’s Security tab and choose **Report a vulnerabilit
 |---|---|
 | `platform-factory` | <https://github.com/platform-factory/platform-factory/security/advisories/new> |
 | `platform-management` | <https://github.com/platform-factory/platform-management/security/advisories/new> |
+| `platform-access` | <https://github.com/platform-factory/platform-access/security/advisories/new> |
 | `platform-apps` | <https://github.com/platform-factory/platform-apps/security/advisories/new> |
 | `platform-blueprints` | <https://github.com/platform-factory/platform-blueprints/security/advisories/new> |
 | `platform-domains` | <https://github.com/platform-factory/platform-domains/security/advisories/new> |
@@ -46,6 +47,8 @@ platform runs, merge what it should not, or read what it should keep:
   more than it says, if applied as documented
 - the service files in `platform-apps` and the check on them, which decide what
   each cluster runs
+- the access files in `platform-access` and the check on them, which decide what
+  each cluster's machines may do and who may upload images
 - workload admission policies and the management installer
 - the route files, checks and gateway settings that decide what is public
 - a secret, key or personal detail committed to any repository
