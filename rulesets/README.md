@@ -52,6 +52,7 @@ name alone cannot prove which workflow revision ran.
 | platform-domains | registry |
 | platform-management | render |
 | platform-access | access files |
+| platform-network | network files |
 | platform-workflows | verify image builds |
 | platform-bootstrap | management mock plans |
 | platform-config | render and refuse |
