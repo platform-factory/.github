@@ -45,7 +45,7 @@ Kubernetes rejects images from anywhere the platform has not approved. The servi
 
 - **Try it locally.** [Run a Python service and write a new service's first files](https://github.com/platform-factory/platform-factory/blob/main/docs/TRY-IT.md) without a cloud account.
 - **Follow a release.** Trace [Hello World](https://github.com/platform-factory/hello-world) from [merge to rollback](https://github.com/platform-factory/platform-factory/blob/main/docs/design/workload-delivery.md).
-- **Plan an installation.** Start with the [installation guide](https://github.com/platform-factory/platform-factory/blob/main/docs/installation.md), then read how [Terraform builds management](https://github.com/platform-factory/platform-bootstrap/tree/main/management) and how [management builds the environments](https://github.com/platform-factory/platform-management).
+- **Plan an installation.** Start with the [installation guide](https://github.com/platform-factory/platform-factory/blob/main/docs/installation.md), then read how [Terraform builds management](https://github.com/platform-factory/platform-bootstrap/tree/main/management), how [management builds the environments](https://github.com/platform-factory/platform-management) and how [each cluster's machines get their access](https://github.com/platform-factory/platform-access).
 
 This is a from-scratch, generic pattern: no client or employer code, config, or data.
 
