@@ -38,7 +38,7 @@ Kubernetes rejects images from anywhere the platform has not approved. The servi
 | Infrastructure | Each domain, such as Orders, gets its own namespace and Google Cloud project in each environment. Orders is the only one set up today. |
 | Delivery | A [shared workflow](https://github.com/platform-factory/platform-workflows) builds, scans and publishes the image. [The service's own repository](https://github.com/platform-factory/platform-factory/blob/main/docs/design/workload-delivery.md#how-a-release-moves) names the image each environment runs. |
 | Networking | A network per environment, private services and a [separate request for a public address](https://github.com/platform-factory/edge-config) |
-| Security | An identity for each workload, [rules on what each cluster allows to run](https://github.com/platform-factory/platform-config/tree/main/fleet) and an optional read-only role for the team |
+| Security | An identity for each workload, [rules on what each cluster allows to run](https://github.com/platform-factory/platform-config/tree/main/fleet), a [list of what each cluster's machines may do in Google Cloud and who may upload images](https://github.com/platform-factory/platform-access), and an optional read-only role for the team |
 | Observability | An [OpenTelemetry collector](https://github.com/platform-factory/platform-config/tree/main/fleet/observability) for logs, metrics and traces, tried in development |
 
 ## Get started
