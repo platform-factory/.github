@@ -53,7 +53,7 @@ name alone cannot prove which workflow revision ran.
 | platform-management | render |
 | platform-access | access files |
 | platform-workflows | verify image builds |
-| platform-bootstrap | verify-registry |
+| platform-bootstrap | management mock plans |
 | platform-config | render and refuse |
 | platform-factory | links |
 | Application and template repositories | verify |
