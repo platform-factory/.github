@@ -14,7 +14,7 @@ In the affected repository, open the **Security** tab, and then click **Report a
 - [`platform-blueprints` private form](https://github.com/platform-factory/platform-blueprints/security/advisories/new)
 - [`platform-domains` private form](https://github.com/platform-factory/platform-domains/security/advisories/new)
 - [`platform-workflows` private form](https://github.com/platform-factory/platform-workflows/security/advisories/new)
-- [`template-dotnet-webapi` private form](https://github.com/platform-factory/template-dotnet-webapi/security/advisories/new)
+- [`template-python-webapi` private form](https://github.com/platform-factory/template-python-webapi/security/advisories/new)
 - [`template-container` private form](https://github.com/platform-factory/template-container/security/advisories/new)
 - [`hello-world` private form](https://github.com/platform-factory/hello-world/security/advisories/new)
 - [`platform-bootstrap` private form](https://github.com/platform-factory/platform-bootstrap/security/advisories/new)
