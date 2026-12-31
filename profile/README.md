@@ -56,8 +56,4 @@ The last two clusters run Loki, Mimir, and Grafana. One collects logs and metric
 
 [Run the Python demo on your laptop](https://github.com/platform-factory/platform-factory/blob/main/docs/TRY-IT.md#run-the-python-demo). It doesn't need a cloud account.
 
-I'm Ronak Patel. I run this myself, with AI coding agents that write code, tests, and documentation. Nobody else has to approve a change. Hello World returns fixed text and stores no data, and the project page lists [what this example doesn't show](https://github.com/platform-factory/platform-factory#what-this-does-not-show).
-
-This is a from-scratch, generic pattern: no client or employer code, config, or data.
-
 [Find the right repository](https://github.com/platform-factory/platform-factory#the-repos) · [Plan an installation](https://github.com/platform-factory/platform-factory/blob/main/docs/installation.md) · [Discussions](https://github.com/platform-factory/platform-factory/discussions) · [Report a security concern privately](https://github.com/platform-factory/.github/blob/main/SECURITY.md)
