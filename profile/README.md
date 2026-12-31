@@ -1,12 +1,8 @@
 # Platform Factory
 
-I want an application team to be able to ship a fix, and roll it back, without calling a cluster administrator. I don't want that same permission to let them put a private API on the internet or read more data.
-
 Platform Factory is a reference implementation of that idea on Kubernetes and Google Cloud. Fork it and change what doesn't fit.
 
 The example team is Orders. It has one small service, [Hello World](https://github.com/platform-factory/hello-world), and releases it from that service's repository. The public address is one file in a different repository, [edge-config](https://github.com/platform-factory/edge-config). On December 27, 2026, that file was removed. The address went away, and [Hello World kept running](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/live-run.md#the-public-address) inside the cluster. The address is back now, behind a sign-in page.
-
-I also think this matters more now that attackers use AI. Fewer entry points, and one standard way to run things, should reduce the exposure.
 
 ## What a team can run
 
@@ -39,8 +35,6 @@ Each environment has one exit to the internet, a Cloud NAT gateway. [Network pol
 ## Why there are six clusters
 
 Terraform creates a [management cluster](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/0026-management-and-domain-boundaries.md). Argo CD and Config Connector run there and build the other five, with their networks and projects. Whoever controls the management cluster can act as every identity on it, so it's the one to protect.
-
-An earlier version used Crossplane for cloud resources. It worked, but I also had to manage its resource definitions and Compositions, and that made it more complex than it needed to be. Config Connector is Google's own, and I find it [much easier to understand and operate](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/0042-config-connector-builds-the-cloud-resources.md). The price is that it works only with Google Cloud.
 
 Development, staging, and production [each run their own Argo CD](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/README.md#2-each-environment-runs-its-own-cluster-and-argo-cd), so a release doesn't wait on management. In one test, management's Argo CD controller was stopped while development released a new image and rolled it back.
 
