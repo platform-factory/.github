@@ -2,10 +2,10 @@ blank_issues_enabled: false
 contact_links:
   - name: Ask a question
     url: https://github.com/platform-factory/platform-factory/discussions/categories/q-a
-    about: Ask about adding a service, releases or running the platform.
+    about: Ask about adding a service, running the platform, or releases.
   - name: Discuss a design change or test result
     url: https://github.com/platform-factory/platform-factory/discussions
-    about: Describe your use case, the change you propose and how to verify it.
+    about: Describe your use case, the change you propose, and how to verify it.
   - name: Report a security vulnerability
     url: https://github.com/platform-factory/.github/blob/main/SECURITY.md
-    about: Please report privately through GitHub private vulnerability reporting, never in a public issue. The policy links each repository's private form.
+    about: Report privately through GitHub private vulnerability reporting, never in a public issue. The policy links to each repository's private form.

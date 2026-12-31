@@ -1,17 +1,17 @@
 name: Defect in code or configuration
-description: A workflow, script, check, policy, chart or Terraform that does not do what its README says.
+description: A workflow, script, check, policy, chart, or Terraform configuration that doesn't do what its README says.
 body:
   - type: markdown
     attributes:
       value: |
-        **This issue will be public.** For a vulnerability or suspected exposure, stop here and [report it privately](https://github.com/platform-factory/.github/blob/main/SECURITY.md).
+        **Everything you submit here is public.** For a vulnerability or suspected exposure, stop and [report it privately](https://github.com/platform-factory/.github/blob/main/SECURITY.md).
 
-        Remove tokens, cookies, account IDs, email addresses, private hostnames and local paths from commands, output and screenshots.
+        Remove tokens, cookies, account IDs, email addresses, private hostnames, and local paths from commands, output, and screenshots.
   - type: input
     id: where
     attributes:
       label: Where
-      description: The file, workflow or command, and the commit you were on.
+      description: The file, workflow, or command, and the commit you were on.
       placeholder: scripts/check_routes.py in edge-config at abc1234
     validations:
       required: true
@@ -27,7 +27,7 @@ body:
     id: expected
     attributes:
       label: What you expected, and what happened
-      description: Include only the relevant lines of output after removing sensitive details.
+      description: Remove sensitive details, and include only the relevant lines of output.
     validations:
       required: true
   - type: checkboxes
@@ -35,7 +35,7 @@ body:
     attributes:
       label: Before you submit
       options:
-        - label: This is not a security vulnerability.
+        - label: This isn't a security vulnerability.
           required: true
-        - label: I checked this report for sensitive details and it is safe to share publicly.
+        - label: I checked this report for sensitive details, and it's safe to share publicly.
           required: true
