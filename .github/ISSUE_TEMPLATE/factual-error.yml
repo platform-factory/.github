@@ -4,7 +4,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you. A factual fix is made at the latest commit. Test results in the build log get a dated note instead of new wording. If you disagree with a design decision, please raise it in [Discussions](https://github.com/platform-factory/platform-factory/discussions).
+        **This issue will be public.** If a page exposes a secret or personal information, [report it privately](https://github.com/platform-factory/.github/blob/main/SECURITY.md).
+
+        We correct dated test records with a note. For a design change, use [Discussions](https://github.com/platform-factory/platform-factory/discussions).
   - type: input
     id: where
     attributes:
@@ -24,6 +26,6 @@ body:
     id: source
     attributes:
       label: How you know
-      description: The commit, build-log entry, command output or outside source that shows it.
+      description: Link to a commit, test record or public source. If you include output, remove credentials, account IDs, personal information and local paths.
     validations:
       required: false

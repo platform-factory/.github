@@ -9,6 +9,8 @@ no CONTRIBUTING file of its own.
 
 For a larger change, [start a discussion](https://github.com/platform-factory/platform-factory/discussions). Include what you tried, the result you expected and a way to verify the change. For a problem in a published result, link the original evidence and your proposed test.
 
+Before publishing a commit, check the author name and email. Use a GitHub no-reply address if you prefer. Leave session links, local paths and machine names out of commit messages. Remove credentials, account IDs and private hostnames from example output before sharing it.
+
 Report vulnerabilities through the [private reporting process](SECURITY.md). Ronak Patel maintains the project. Replies can take several days.
 
 ## The project's rules for changes
@@ -22,8 +24,8 @@ These hold for every contribution, from the maintainer or anyone else:
 - **Test results stay as recorded.** A build-log entry reports what happened
   on its date. Correct a mistake with a dated note, not by rewording the
   result.
-- **Commit history is not rewritten.** A mistake is fixed at the latest
-  commit.
+- **Commit history is rewritten only to remove private information.** Any
+  other mistake is fixed at the latest commit.
 - **Provenance:** this is a from-scratch, generic pattern: no client or
   employer code, config, or data. Please keep it that way: no names of
   clients, employers or internal projects, and no claim that any of this

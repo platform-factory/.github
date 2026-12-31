@@ -4,7 +4,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        If the defect could let someone outside the project change what the platform runs, merge what it should not, or read a secret, stop here and report it privately: see [SECURITY.md](https://github.com/platform-factory/.github/blob/main/SECURITY.md).
+        **This issue will be public.** For a vulnerability or suspected exposure, stop here and [report it privately](https://github.com/platform-factory/.github/blob/main/SECURITY.md).
+
+        Remove tokens, cookies, account IDs, email addresses, private hostnames and local paths from commands, output and screenshots.
   - type: input
     id: where
     attributes:
@@ -17,7 +19,7 @@ body:
     id: steps
     attributes:
       label: What you did
-      description: The steps or command, exactly as run.
+      description: Give the shortest steps that reproduce the problem. Replace sensitive values with placeholders.
       render: shell
     validations:
       required: true
@@ -25,7 +27,7 @@ body:
     id: expected
     attributes:
       label: What you expected, and what happened
-      description: Include the error or output, trimmed to the part that matters.
+      description: Include only the relevant lines of output after removing sensitive details.
     validations:
       required: true
   - type: checkboxes
@@ -34,4 +36,6 @@ body:
       label: Before you submit
       options:
         - label: This is not a security vulnerability.
+          required: true
+        - label: I checked this report for sensitive details and it is safe to share publicly.
           required: true
