@@ -30,7 +30,7 @@ The [first production release](https://github.com/platform-factory/platform-fact
 
 Production has one public gateway, behind [Cloudflare's sign-in page](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/sign-in-page.md). Services in development and staging have no public address.
 
-Each environment has one exit to the internet, a Cloud NAT gateway. [Network policies](https://github.com/platform-factory/platform-config/blob/main/fleet/dev/templates/domains.yaml) keep a team's services from using it. By default, they can look up names and reach Google's metadata service, and that's all. Loki and Mimir are the only services allowed out to the internet. They keep data in a Google storage bucket, which has no fixed address, so their rule allows HTTPS to any public address.
+Each environment has one exit to the internet, a Cloud NAT gateway. [Network policies](https://github.com/platform-factory/platform-config/blob/main/fleet/dev/templates/domains.yaml) keep a team's services from using it. By default, they can look up names and reach Google's metadata service, and that's all. Loki and Mimir are the only services allowed out to the internet. They keep data in a Google storage bucket, which has no fixed address, so their rule allows HTTPS to any public address. Our own GitHub runners, which are part of the platform, have a rule like it, because GitHub has no fixed address either.
 
 ## Why there are six clusters
 
@@ -42,7 +42,7 @@ This diagram shows Hello World's release path, without the two clusters for shar
 
 [![Hello World's release path. Management creates the development, staging, and production clusters, and each one runs its own Argo CD.](https://raw.githubusercontent.com/platform-factory/.github/main/profile/architecture.svg)](https://github.com/platform-factory/platform-factory/blob/main/docs/diagrams/management.md)
 
-The last two clusters run Loki, Mimir, and Grafana. One collects logs and metrics from development, staging, and production, and the other is [where upgrades go first](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/0038-two-shared-services-environments.md). They cost money, and you can skip both and use Google Cloud's logging instead.
+The last two clusters run Loki, Mimir, and Grafana, and [our own GitHub runners](https://github.com/platform-factory/platform-config/tree/main/fleet/runners) for private repositories. One collects logs and metrics from development, staging, and production, and the other is [where upgrades go first](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/0038-two-shared-services-environments.md). They cost money, and you can skip both and use Google Cloud's logging instead.
 
 [All the design decisions](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/README.md) · [Security controls and their limits](https://github.com/platform-factory/platform-factory/blob/main/docs/security.md)
 
