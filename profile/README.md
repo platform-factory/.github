@@ -1,46 +1,63 @@
 # Platform Factory
 
-Platform Factory is a working example of a developer platform on Kubernetes and Google Cloud.
+I want an application team to be able to ship a fix, and roll it back, without calling a cluster administrator. I don't want that same permission to let them put a private API on the internet or read more data.
 
-**How much control does a team need to ship a fix?**
+Platform Factory is a reference implementation of that idea on Kubernetes and Google Cloud. Fork it and change what doesn't fit.
 
-The Orders team can release [Hello World](https://github.com/platform-factory/hello-world) and roll it back from its own Git repository. Platform Factory checks which image can run and where, so the team can ship without cluster administrator rights. Giving the service a public address or access to more data takes a separate decision.
+The example team is Orders. It has one small service, [Hello World](https://github.com/platform-factory/hello-world), and releases it from that service's repository. The public address is one file in a different repository, [edge-config](https://github.com/platform-factory/edge-config). On December 27, 2026, that file was removed. The address went away, and [Hello World kept running](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/live-run.md#the-public-address) inside the cluster. The address is back now, behind a sign-in page.
 
-[Run the Python demo locally](https://github.com/platform-factory/platform-factory/blob/main/docs/TRY-IT.md#run-the-python-demo) · [Explore the architecture](https://github.com/platform-factory/platform-factory/blob/main/docs/diagrams/management.md) · [Review the security controls](https://github.com/platform-factory/platform-factory/blob/main/docs/security.md)
+I also think this matters more now that attackers use AI. Fewer entry points, and one standard way to run things, should reduce the exposure.
 
-## What happens when Orders merges a fix?
+## What a team can run
 
-1. Hello World's [publish workflow](https://github.com/platform-factory/hello-world/blob/main/.github/workflows/publish.yml) builds, tests, scans and publishes a container image. A bot commits its tag to the development folder.
-2. Argo CD in development reads that folder and deploys the image. The team promotes the same tag through [separate pull requests](https://github.com/platform-factory/platform-factory/blob/main/docs/design/workload-delivery.md#how-a-release-moves) for staging and production.
-3. To roll back, the team restores the previous tag. In the [first release trial](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/live-run.md#the-release), a change reached development in 5 minutes 56 seconds. The production rollback took 1 minute 53 seconds.
+Give the platform a container. It can be a web service, a worker, a job, or a scheduled job, in any language. Virtual machines and cloud functions are left out on purpose. Each one would be another thing to deploy, secure, and check.
 
-[![Hello World's release path. Management creates the development, staging and production clusters. Each runs its own Argo CD. The two shared tools clusters are outside this diagram.](https://raw.githubusercontent.com/platform-factory/.github/main/profile/architecture.svg)](https://github.com/platform-factory/platform-factory/blob/main/docs/diagrams/management.md)
+Services are grouped into domains, such as Orders. Each domain gets [a namespace and a Google Cloud project](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/README.md#3-a-domain-gets-a-namespace-and-a-project-in-each-environment) in every environment where it runs.
 
-**Registering a new service is a separate change.** Merge [a service file](https://github.com/platform-factory/platform-apps/blob/main/orders/hello-world.yaml) and Argo CD registers the service in every approved environment on its path, including production. A [new starter](https://github.com/platform-factory/platform-domains#start-a-service) has no published image or release bot. The team sets up [image publishing](https://github.com/platform-factory/platform-workflows#publish-a-service) and chooses the image each environment runs.
+## How a release works
 
-The current service registry requires a public GitHub repository. The running service starts with a private endpoint. [A public route](https://github.com/platform-factory/edge-config) is a separate request. Hello World's web address [requires sign-in](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/sign-in-page.md). The local demo runs a separate Python sample without a cloud account.
+It's GitOps. A service's repository has a folder for each environment, and Argo CD deploys what the folder says. For jobs and scheduled jobs, a person starts each release.
 
-## What runs on Google Cloud?
+Here's how a change to Hello World reaches production:
 
-As of 31 December 2026, **six clusters** are running. [Terraform](https://github.com/platform-factory/platform-bootstrap/tree/main/management) creates the management cluster. Config Connector runs there and [builds the other five](https://github.com/platform-factory/platform-management), each with its own [network](https://github.com/platform-factory/platform-network) and Argo CD.
+1. Merge the change. GitHub Actions builds, tests, scans, and publishes an image, and a bot writes its tag to the development folder.
+2. Copy that tag to staging in a pull request.
+3. Copy the same tag to production in another pull request.
 
-| Clusters | What they run |
-|---|---|
-| Development, staging and production | Orders is the only application domain. An [OpenTelemetry collector](https://github.com/platform-factory/platform-config/tree/main/fleet/tools) on each machine sends container logs and metrics to `shared-prod`. |
-| `shared-nonprod` and `shared-prod` | Both run Loki, Mimir and Grafana in the `observe` domain. [New versions](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/0041-tools-as-ordinary-services.md) go to `shared-nonprod` first, using only its own data. The `cicd` domain is reserved for build machines and is still empty. |
+To roll back, revert the commit.
 
-Each domain gets its own namespace and Google Cloud project in each environment it uses. Each workload has its own identity. [Cluster rules](https://github.com/platform-factory/platform-config/tree/main/fleet) limit what can run, and [platform-access](https://github.com/platform-factory/platform-access) controls who can publish images.
+The folders [share no settings](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/0032-one-chart-and-separate-environments.md). They used to have a common `k8s/base`, and editing it changed production at the same moment as development. Now a setting that belongs in all three gets changed three times.
 
-## What still needs testing?
+The [first production release](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/live-run.md#errors-during-a-release) returned three 503 errors. The old copy had stopped while the load balancer was still sending it requests. The Helm chart that services share now keeps the old copy answering for another minute.
 
-One maintainer ran these trials with AI coding agents. Hello World runs one copy, returns fixed text and stores no data. The trials tell us little about a busy application or a team with several reviewers.
+## One front door, and no way out by default
 
-In a [development drill](https://github.com/platform-factory/platform-config/tree/main/fleet/checker#what-we-have-tried), the checker restored and tested the previous configuration in 75 seconds. The alert emails arrived. A production restore, recovery of a whole cluster and a staffed on-call response remain untested.
+Production has one public gateway, behind [Cloudflare's sign-in page](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/sign-in-page.md). Services in development and staging have no public address.
 
-## Where would you require a second reviewer?
+Each environment has one exit to the internet, a Cloud NAT gateway. [Network policies](https://github.com/platform-factory/platform-config/blob/main/fleet/dev/templates/domains.yaml) keep a team's services from using it. By default, they can look up names and reach Google's metadata service, and that's all. Loki and Mimir are the only services allowed out to the internet. They keep data in a Google storage bucket, which has no fixed address, so their rule allows HTTPS to any public address.
 
-Today no rule requires a second person to approve a change. Would you let a team register a service, promote a release or expose an endpoint on its own? [Tell us which change needs another reviewer and why](https://github.com/platform-factory/platform-factory/discussions).
+## Why there are six clusters
+
+Terraform creates a [management cluster](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/0026-management-and-domain-boundaries.md). Argo CD and Config Connector run there and build the other five, with their networks and projects. Whoever controls the management cluster can act as every identity on it, so it's the one to protect.
+
+An earlier version used Crossplane for cloud resources. It worked, but I also had to manage its resource definitions and Compositions, and that made it more complex than it needed to be. Config Connector is Google's own, and I find it [much easier to understand and operate](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/0042-config-connector-builds-the-cloud-resources.md). The price is that it works only with Google Cloud.
+
+Development, staging, and production [each run their own Argo CD](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/README.md#2-each-environment-runs-its-own-cluster-and-argo-cd), so a release doesn't wait on management. In one test, management's Argo CD controller was stopped while development released a new image and rolled it back.
+
+This diagram shows Hello World's release path, without the two clusters for shared tools.
+
+[![Hello World's release path. Management creates the development, staging, and production clusters, and each one runs its own Argo CD.](https://raw.githubusercontent.com/platform-factory/.github/main/profile/architecture.svg)](https://github.com/platform-factory/platform-factory/blob/main/docs/diagrams/management.md)
+
+The last two clusters run Loki, Mimir, and Grafana. One collects logs and metrics from development, staging, and production, and the other is [where upgrades go first](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/0038-two-shared-services-environments.md). They cost money, and you can skip both and use Google Cloud's logging instead.
+
+[All the design decisions](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/README.md) · [Security controls and their limits](https://github.com/platform-factory/platform-factory/blob/main/docs/security.md)
+
+## Try it
+
+[Run the Python demo on your laptop](https://github.com/platform-factory/platform-factory/blob/main/docs/TRY-IT.md#run-the-python-demo). It doesn't need a cloud account.
+
+I'm Ronak Patel. I run this myself, with AI coding agents that write code, tests, and documentation. Nobody else has to approve a change. Hello World returns fixed text and stores no data, and the project page lists [what this example doesn't show](https://github.com/platform-factory/platform-factory#what-this-does-not-show).
 
 This is a from-scratch, generic pattern: no client or employer code, config, or data.
 
-[Project home](https://github.com/platform-factory/platform-factory) · [Design decisions](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/README.md) · [Plan an installation](https://github.com/platform-factory/platform-factory/blob/main/docs/installation.md) · [Report a security concern privately](https://github.com/platform-factory/.github/blob/main/SECURITY.md)
+[Find the right repository](https://github.com/platform-factory/platform-factory#the-repos) · [Plan an installation](https://github.com/platform-factory/platform-factory/blob/main/docs/installation.md) · [Discussions](https://github.com/platform-factory/platform-factory/discussions) · [Report a security concern privately](https://github.com/platform-factory/.github/blob/main/SECURITY.md)

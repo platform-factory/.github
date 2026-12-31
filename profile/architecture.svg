@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="448" viewBox="0 0 1000 448" role="img" aria-labelledby="title desc">
   <title id="title">Hello World's application release path</title>
-  <desc id="desc">The two shared tools clusters are outside this diagram. Terraform builds the management cluster. Config Connector, which runs there, builds development, staging and production. Each has its own Argo CD and its own version of Hello World. A merge updates development. A pull request updates staging, and another updates production. Only production has a web address, behind a sign-in page.</desc>
+  <desc id="desc">The two shared tools clusters are outside this diagram. Terraform builds the management cluster. Config Connector, which runs there, builds development, staging, and production. Each has its own Argo CD and its own version of Hello World. A merge updates development. A pull request updates staging, and another updates production. Only production has a web address, behind a sign-in page.</desc>
   <defs>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
       <circle cx="1" cy="1" r="1.1" fill="#28405b"/>
@@ -22,7 +22,7 @@
     <rect x="36" y="30" width="928" height="110" rx="13" fill="#132740" stroke="#486989" stroke-width="2"/>
     <use xlink:href="#cluster" x="65" y="59" color="#99c7ff"/>
     <text x="138" y="77" fill="#f5faff" font-weight="bold" font-size="31">Management cluster</text>
-    <text x="138" y="110" fill="#c3d6ea" font-size="23">Argo CD + Config Connector</text>
+    <text x="138" y="110" fill="#c3d6ea" font-size="23">Argo CD and Config Connector</text>
     <path d="M610 54v62" stroke="#3e5776" stroke-width="2"/>
     <text x="645" y="75" fill="#b7c9df" font-size="21">Initial setup</text>
     <text x="645" y="109" fill="#f5faff" font-size="27" font-weight="bold">Terraform</text>
@@ -39,7 +39,7 @@
       <path d="M22 98h252" stroke="#33605e" stroke-width="2"/>
       <use xlink:href="#box" x="26" y="113" color="#64e3c4"/>
       <text x="67" y="135" fill="#e5f8f2" font-size="22">Hello World</text>
-      <text x="26" y="162" fill="#aae2d8" font-size="19">A bot commits the tag</text>
+      <text x="26" y="162" fill="#aae2d8" font-size="19">Tag set by a bot</text>
       <text x="26" y="185" fill="#aae2d8" font-size="19">No public address</text>
     </g>
     <g transform="translate(352 219)">
