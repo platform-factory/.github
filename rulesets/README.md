@@ -16,8 +16,9 @@ Replace the following:
 - `RULESET_ID`: the numeric ID of the ruleset
 
 Filenames follow the pattern `UTC_TIME-STEP-KIND-CHANGE.json`, where `KIND` is
-`before`, `after`, or `history`. For a `history` file, `CHANGE` is `before` or
-`after`.
+`before`, `after`, or `history`. For a `before` or `after`
+file, `CHANGE` names the change, such as `required-reviewers`. For a `history`
+file, it is `before` or `after`.
 
 ## History of the `edge-config` ruleset
 
@@ -32,10 +33,10 @@ recorded changes:
 | 05 to 06 to 08 | November 3, 2026: the approval is lifted for ten seconds so that [`edge-config` pull request #7](https://github.com/platform-factory/edge-config/pull/7) can merge, and is then restored. The only member of `security` had written that pull request and can't approve their own. Step 08 equals step 05 | 55281693 to 56118778 to 56118811 |
 | 09 to 10 | November 11, 2026: the approval also covers `.github/`, so a pull request can't weaken the workflow that checks it | 56118811 to 57378541 |
 
-**The approval has been off since December 26, 2026**, because `security` still
-has one member. That change has no file here. `route files` is still required.
-To switch the approval back on, use the required reviewers in the
-[step 10 file](edge-config/20261111T215153Z-10-after-workflow-reviewers.json).
+> **Note:** The approval has been off since December 26, 2026, because `security` still
+> has one member. That change has no file here. `route files` is still required.
+> To switch the approval back on, use the required reviewers in the
+> [step 10 file](edge-config/20261111T215153Z-10-after-workflow-reviewers.json).
 
 ## Compare a proposed enterprise baseline
 
