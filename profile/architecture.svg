@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="448" viewBox="0 0 1000 448" role="img" aria-labelledby="title desc">
-  <title id="title">One management cluster and three independent workload clusters</title>
-  <desc id="desc">Terraform builds the management cluster. Config Connector, which runs there, builds development, staging and production. Each has its own Argo CD and its own version of Hello World. A merge updates development. A pull request updates staging, and another updates production. Only production has a web address, behind a sign-in page.</desc>
+  <title id="title">Hello World's application release path</title>
+  <desc id="desc">The two shared tools clusters are outside this diagram. Terraform builds the management cluster. Config Connector, which runs there, builds development, staging and production. Each has its own Argo CD and its own version of Hello World. A merge updates development. A pull request updates staging, and another updates production. Only production has a web address, behind a sign-in page.</desc>
   <defs>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
       <circle cx="1" cy="1" r="1.1" fill="#28405b"/>
@@ -30,7 +30,7 @@
       <path d="M500 141v13M370 172H195q-11 0-11 11v25M500 190v18M630 172h175q11 0 11 11v25"/>
       <path d="m176 201 8 8 8-8m300 0 8 8 8-8m300 0 8 8 8-8"/>
     </g>
-    <text x="500" y="179" fill="#c0d7ed" font-size="21" text-anchor="middle">Creates all three</text>
+    <text x="500" y="179" fill="#c0d7ed" font-size="21" text-anchor="middle">Application clusters</text>
     <g transform="translate(36 219)">
       <rect width="296" height="199" rx="13" fill="#102c32" stroke="#387c7b" stroke-width="2"/>
       <use xlink:href="#cluster" x="22" y="25" color="#64e3c4"/>
@@ -39,7 +39,7 @@
       <path d="M22 98h252" stroke="#33605e" stroke-width="2"/>
       <use xlink:href="#box" x="26" y="113" color="#64e3c4"/>
       <text x="67" y="135" fill="#e5f8f2" font-size="22">Hello World</text>
-      <text x="26" y="162" fill="#aae2d8" font-size="19">Updated by a merge</text>
+      <text x="26" y="162" fill="#aae2d8" font-size="19">A bot commits the tag</text>
       <text x="26" y="185" fill="#aae2d8" font-size="19">No public address</text>
     </g>
     <g transform="translate(352 219)">
@@ -50,7 +50,7 @@
       <path d="M22 98h252" stroke="#46456b" stroke-width="2"/>
       <use xlink:href="#box" x="26" y="113" color="#c3b5ff"/>
       <text x="67" y="135" fill="#f2eeff" font-size="22">Hello World</text>
-      <text x="26" y="162" fill="#d5cef8" font-size="19">Updated by a pull request</text>
+      <text x="26" y="162" fill="#d5cef8" font-size="19">Tag set by a pull request</text>
       <text x="26" y="185" fill="#d5cef8" font-size="19">No public address</text>
     </g>
     <g transform="translate(668 219)">
@@ -61,7 +61,7 @@
       <path d="M22 98h252" stroke="#69502f" stroke-width="2"/>
       <use xlink:href="#box" x="26" y="113" color="#ffc98a"/>
       <text x="67" y="135" fill="#fff3e4" font-size="22">Hello World</text>
-      <text x="26" y="162" fill="#f3d7b5" font-size="19">Updated by a pull request</text>
+      <text x="26" y="162" fill="#f3d7b5" font-size="19">Tag set by a pull request</text>
       <text x="26" y="185" fill="#f3d7b5" font-size="19">Behind a sign-in page</text>
     </g>
   </g>

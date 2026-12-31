@@ -70,8 +70,8 @@ platform runs, merge what it should not, or read what it should keep:
   acknowledgement within 7 days, then a fix or a written decision, and
   credit in the published advisory if you want it.
 - **Supported version: `main`.** Milestone tags and releases record the
-  state at a point in time and are not patched. Fixes land on `main`,
-  without rewriting history.
+  state at a point in time and are not patched. Fixes land on `main`.
+  History is rewritten only to remove private information.
 
 ## Operating an enterprise installation
 
