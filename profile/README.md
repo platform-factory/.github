@@ -1,48 +1,57 @@
 # Platform Factory
 
-Platform Factory is a reference implementation of that idea on Kubernetes and Google Cloud. Fork it and change what doesn't fit.
+Platform Factory is a developer platform for Kubernetes on Google Cloud. Teams bring a container. The platform handles where it runs, how it's released, and who can reach it, so each team doesn't have to solve those again.
 
-The example team is Orders. It has one small service, [Hello World](https://github.com/platform-factory/hello-world), and releases it from that service's repository. The public address is one file in a different repository, [edge-config](https://github.com/platform-factory/edge-config). On December 27, 2026, that file was removed. The address went away, and [Hello World kept running](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/live-run.md#the-public-address) inside the cluster. The address is back now, behind a sign-in page.
+Shipping a fix and opening a service to the internet are different decisions, so they're separate changes here. A team can release and roll back on its own, and different people can review who gets access.
 
-## What a team can run
+This is a reference implementation. Fork it and change what doesn't fit.
 
-Give the platform a container. It can be a web service, a worker, a job, or a scheduled job, in any language. Virtual machines and cloud functions are left out on purpose. Each one would be another thing to deploy, secure, and check.
+## Everything runs in a container
 
-Services are grouped into domains, such as Orders. Each domain gets [a namespace and a Google Cloud project](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/README.md#3-a-domain-gets-a-namespace-and-a-project-in-each-environment) in every environment where it runs.
+Every kind of compute needs its own way to deploy, secure, and monitor it. Supporting one kind means the platform team can do it well, and every service gets the same protections.
 
-## How a release works
+That one kind is a container. It can be a web service, a worker, a job, or a scheduled job, in any language. Virtual machines and cloud functions are left out on purpose.
 
-It's GitOps. A service's repository has a folder for each environment, and Argo CD deploys what the folder says. For jobs and scheduled jobs, a person starts each release.
+Services are grouped into domains, such as Orders. Each domain gets [its own namespace and Google Cloud project](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/README.md#3-a-domain-gets-a-namespace-and-a-project-in-each-environment) in every environment where it runs, so a team's access can stop at its own domain.
 
-Here's how a change to Hello World reaches production:
+## Git decides what runs
 
-1. Merge the change. GitHub Actions builds, tests, scans, and publishes an image, and a bot writes its tag to the development folder.
-2. Copy that tag to staging in a pull request.
-3. Copy the same tag to production in another pull request.
+Releases use GitOps: Git holds what should run in each environment, and Argo CD makes the cluster match it. A release is a commit, and a rollback is reverting that commit. Both leave a record of who changed what, and neither one needs administrator access to the cluster.
 
-To roll back, revert the commit.
+Each environment has its own folder in the service's repository, and the folders [share no settings](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/0032-one-chart-and-separate-environments.md). A setting that belongs in all three has to be changed three times, but a change meant for development can't reach production by accident.
 
-The folders [share no settings](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/0032-one-chart-and-separate-environments.md). They used to have a common `k8s/base`, and editing it changed production at the same moment as development. Now a setting that belongs in all three gets changed three times.
+Here's how a change reaches production:
 
-The [first production release](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/live-run.md#errors-during-a-release) returned three 503 errors. The old copy had stopped while the load balancer was still sending it requests. The Helm chart that services share now keeps the old copy answering for another minute.
+1. Merge the change. GitHub Actions builds, tests, scans, and publishes an image.
+2. Point the development folder at that image. A bot can do this step.
+3. Point the staging folder at the same image in a pull request.
+4. Point the production folder at it in another pull request.
+
+For jobs and scheduled jobs, a person also starts each release.
+
+A release replaces a web service while people are using it. The old copy keeps answering while traffic moves to the new one. That behavior is in [a shared chart](https://github.com/platform-factory/platform-blueprints), so each team doesn't have to work it out.
 
 ## One front door, and no way out by default
 
-Production has one public gateway, behind [Cloudflare's sign-in page](https://github.com/platform-factory/platform-factory/blob/main/docs/build-log/sign-in-page.md). Services in development and staging have no public address.
+A new service can't be reached from the internet, and it can't reach the internet either. Both take a separate change, so they happen because someone decided they should.
 
-Each environment has one exit to the internet, a Cloud NAT gateway. [Network policies](https://github.com/platform-factory/platform-config/blob/main/fleet/dev/templates/domains.yaml) keep a team's services from using it. By default, they can look up names and reach Google's metadata service, and that's all. Loki and Mimir are the only services allowed out to the internet. They keep data in a Google storage bucket, which has no fixed address, so their rule allows HTTPS to any public address. Our own GitHub runners, which are part of the platform, have a rule like it, because GitHub has no fixed address either.
+The goal is to limit the damage from a mistake or an attack. Every public address is a way in, and AI makes the weak ones faster to find. Every open way out is a path for data to leave.
 
-## Why there are six clusters
+Production has one public gateway. Development and staging have none. A service gets [a public route](https://github.com/platform-factory/edge-config) through that gateway. [Network policies](https://github.com/platform-factory/platform-config/blob/main/fleet/dev/templates/domains.yaml) block the way out, and any exception is a separate change to the platform's configuration.
 
-Terraform creates a [management cluster](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/0026-management-and-domain-boundaries.md). Argo CD and Config Connector run there and build the other five, with their networks and projects. Whoever controls the management cluster can act as every identity on it, so it's the one to protect.
+## Separate environments, built from one place
 
-Development, staging, and production [each run their own Argo CD](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/README.md#2-each-environment-runs-its-own-cluster-and-argo-cd), so a release doesn't wait on management. In one test, management's Argo CD controller was stopped while development released a new image and rolled it back.
+Each environment has its own cluster, network, and Google Cloud projects. A change can be tried in development without touching production, and a person can have access to one without getting the others.
 
-This diagram shows Hello World's release path, without the two clusters for shared tools.
+Building each one by hand would let them drift apart, so [one management cluster](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/0026-management-and-domain-boundaries.md) builds them all from files in Git. It has authority over everything it builds, so it's the one to protect most. Each environment [runs its own Argo CD](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/README.md#2-each-environment-runs-its-own-cluster-and-argo-cd), so releases don't depend on it.
+
+[Config Connector](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/0042-config-connector-builds-the-cloud-resources.md) builds the cloud resources. It's Google's own tool for managing Google Cloud from Kubernetes. Crossplane can cover more than one cloud, but its compositions are another layer to design and maintain. The trade-off is that Config Connector works only with Google Cloud.
+
+This diagram shows how [Hello World](https://github.com/platform-factory/hello-world), the example service, gets from development to production.
 
 [![Hello World's release path. Management creates the development, staging, and production clusters, and each one runs its own Argo CD.](https://raw.githubusercontent.com/platform-factory/.github/main/profile/architecture.svg)](https://github.com/platform-factory/platform-factory/blob/main/docs/diagrams/management.md)
 
-The last two clusters run Loki, Mimir, and Grafana, and [our own GitHub runners](https://github.com/platform-factory/platform-config/tree/main/fleet/runners) for private repositories, with [a package server](https://github.com/platform-factory/platform-config/tree/main/fleet/packages) that only their jobs can use. One collects logs and metrics from development, staging, and production, and the other is [where upgrades go first](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/0038-two-shared-services-environments.md). They cost money, and you can skip both and use Google Cloud's logging instead.
+Logs, metrics, and build runners aren't tied to one environment, so they run in [clusters of their own](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/0038-two-shared-services-environments.md). You can skip those and use Google Cloud's logging and GitHub's runners instead.
 
 [All the design decisions](https://github.com/platform-factory/platform-factory/blob/main/docs/adr/README.md) · [Security controls and their limits](https://github.com/platform-factory/platform-factory/blob/main/docs/security.md)
 
